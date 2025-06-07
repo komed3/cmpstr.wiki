@@ -18,7 +18,7 @@ You can also load the precompiled browser bundles via [jsDelivr](https://www.jsd
 
 The core entry point of the library is the `CmpStr` class. It accepts a list of known strings (candidates), a matching algorithm, and optional configuration parameters.
 
-### Minimal synchronous usage
+### Minimal Synchronous Usage
 
 ```ts
 import { CmpStr } from 'cmpstr';
@@ -38,3 +38,26 @@ console.log( cmp.compare( 'Hallo' ) );
 ```
 
 Here, the input string `"Hallo"` is normalized (case-insensitive), and compared to the first of the provided candidates using `.test()`. With `.compare()` you will only get the single comparision value `(0..1)`.
+
+### Asynchronous Usage
+
+For larger datasets or I/O-heavy workflows (e.g. when integrating into APIs or database queries), you can use the asynchronous variant:
+
+```ts
+import { CmpStrAsync } from 'cmpstr';
+
+const cmp = new CmpStrAsync( [
+  'Meyer', 'Müller', 'Miller', 'Meyers', 'Meier'
+] );
+
+cmp.setPhonetic( 'soundex' );
+
+const result = await cmp.phoneticSearchAsync( 'Maier' );
+
+console.log( result );
+// [ 'Meyer', 'Meier' ]
+```
+
+The async variant supports the same API as `CmpStr`, but allows for `await`able methods and more scalable logic. You can use `.searchAsync()`, `.testAsync()`, `.phoneticSearchAsync()`, and many more to process data in non-blocking workflows.
+
+Visit [Asynchronous API](./Asynchronous-API) for a detailled API overview.
