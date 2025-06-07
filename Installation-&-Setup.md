@@ -63,6 +63,7 @@ Use the ESM bundle for modern browsers that support ES modules:
 ```html
 <script type="module">
   import { CmpStr } from './dist/CmpStr.esm.min.js';
+
   const cmp = new CmpStr( 'kitten', 'levenshtein' );
   console.log( cmp.compare( 'sitting' ) );
 </script>
