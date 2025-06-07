@@ -1,6 +1,6 @@
-# Installation & Setup
-
 **CmpStr** is available as an **npm package** and can be used in a variety of JavaScript environments including modern ESM-based projects, legacy CommonJS systems, and in the browser via UMD or ESM bundles. This page guides you through the installation process and outlines the different usage options.
+
+If you're unsure which format to use, ESM is recommended if your environment supports it. The ESM and UMD builds are pre-optimized and minified for production use.
 
 ## Install via npm
 
@@ -86,4 +86,10 @@ You can also load CmpStr directly from a CDN without installing it locally. This
 <script type="module">
   import { CmpStr } from 'https://cdn.jsdelivr.net/npm/cmpstr/dist/CmpStr.esm.min.js';
 </script>
+```
+
+Tip: You can lock to a specific version for long-term stability:
+
+```
+https://cdn.jsdelivr.net/npm/cmpstr@3.0.0/dist/CmpStr.umd.min.js
 ```
