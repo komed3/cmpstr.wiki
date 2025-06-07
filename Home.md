@@ -1,5 +1,3 @@
-# CmpStr Wiki
-
 Welcome to the official documentation for **CmpStr** – a modern, extensible, and highly abstracted TypeScript library for advanced string comparison, similarity measurement, phonetic indexing, normalization, filtering, and text analysis.
 
 CmpStr is designed for both high-level application development and research, offering a unified API for single, batch, and pairwise operations. The library is modular, lightweight, and supports both synchronous and asynchronous workflows.
