@@ -4,6 +4,10 @@ This guide will walk you through the most essential features, so you can get up 
 
 For detailed reference documentation, please visit the [API Overview](./API-Overview) and explore the other Wiki pages.
 
+## Why use CmpStr?
+
+CmpStr is designed to provide robust string comparison capabilities while remaining highly modular and extensible. Whether you're building a name matcher, search engine, data cleaner, or NLP tool — it will adapt to your use case.
+
 ## Installation
 
 To begin using CmpStr in your project, install the package via npm:
@@ -89,7 +93,7 @@ More details available under [Metrics & Algorithms](./Metrics-&-Algorithms).
 
 ## Profiling & Diagnostics
 
-CmpStr supports performance profiling via its own `Profiler`. This is especially useful in environments where precision and performance matter, such as search engines or identity resolution systems. The profiler is written for memory efficiency and performance, works in all environments and has no significant impact on the speed of processing. Disabled by default, the profiler can be activated with the following command and will then be available for all modules:
+CmpStr supports performance profiling via its own `Profiler`. This is especially useful in environments where precision and performance matter, such as search engines or identity resolution systems. The profiler is written for memory efficiency and performance, works in all environments and has no significant impact on the speed of processing. Time data is always given in milliseconds (ms) and the memory usage in bytes. Disabled by default, the profiler can be activated with the following command and will then be available for all modules:
 
 ```ts
 CmpStr.profiler.enable();
@@ -111,3 +115,12 @@ CmpStr.profiler.total();
 ```
 
 Please note that faulty, unusable or even missing results may occur on some platforms or in certain browser environments when measuring memory consumption. Fallback is always `0` in this case.
+
+## Diffing & Text Analysis
+
+CmpStr goes beyond simple comparisons. It offers tools for performing in-depth analyses without installing other third-party packages:
+
+- DiffChecker – character-by-character differences, optionally normalized
+- TextAnalyzer – analyzes token frequency, length, uniqueness, etc.
+
+More about it, visit [Diff & Text Analysis](./Diff-&-Text-Analysis).
