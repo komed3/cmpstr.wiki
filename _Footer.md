@@ -1,1 +1,1 @@
-**CmpStr 3.0** – [API](./API-Overview) – [FAQ](./FAQ) – [NPM](https://npmjs.com/package/cmpstr)
+**CmpStr 3.0** &nbsp;&nbsp;/&nbsp;&nbsp; [API Overview](./API-Overview) • [FAQ](./FAQ) • [npm Package](https://npmjs.com/package/cmpstr)
