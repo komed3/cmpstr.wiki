@@ -1,39 +1,25 @@
-Welcome to the official documentation for **CmpStr** – a modern, extensible, and highly abstracted TypeScript library for advanced string comparison, similarity measurement, phonetic indexing, normalization, filtering, and text analysis.
+Welcome to the official documentation for **CmpStr** – a modern, extensible, and highly abstracted TypeScript library for [advanced string comparison and similarity measurement](./Similarity-Metrics), [phonetic indexing](./Phonetic-Algorithms), [normalization and filtering](./Normalization-&-Filtering), as well as [basic text analysis](./Diff-&-Text-Analysis).
 
-CmpStr is designed for both high-level application development and research, offering a unified API for single, batch, and pairwise operations. The library is modular, lightweight, and supports both synchronous and asynchronous workflows.
+CmpStr is designed for both high-level application development and research, offering a [unified API](./API-Overview) for single, [batch, and pairwise operations](./Batch-&-Pairwise-Operations). The library is [modular](./Extending-CmpStr), lightweight, and supports both synchronous and [asynchronous workflows](./Asynchronous-API).
 
-## Key Features
+## Introduction
 
-This library offers a unified interface for performing string similarity, distance measurement, and matching operations. It features a pluggable metric system supporting a wide range of algorithms, including Levenshtein, Jaro-Winkler, Cosine, Dice, Hamming, Longest Common Subsequence (LCS), and many more.
+This library offers a [unified interface](./API-Overview) for performing string similarity, distance measurement, and matching operations. It features a [pluggable metric system](./Similarity-Metrics) supporting a wide range of algorithms, including [Levenshtein](./Similarity-Metrics#levenshtein-distance), [Jaro-Winkler](./Similarity-Metrics#jaro-winkler-distance), [Cosine](./Similarity-Metrics#cosine-similarity), [Dice](./Similarity-Metrics#dice-sørensen-coefficient), [Hamming](./Similarity-Metrics#hamming-distance), [Longest Common Subsequence](./Similarity-Metrics#lcs) (LCS), and many more.
 
-Built-in support for phonetic algorithms such as Cologne Phonetics, Soundex, and Metaphone is seamlessly integrated through a flexible phonetic mapping registry. A highly configurable normalization and filtering pipeline ensures consistent preprocessing across use cases.
+Built-in support for [phonetic algorithms](./Phonetic-Algorithms) such as [Cologne Phonetics](./Phonetic-Algorithms#cologne-phonetics), [Soundex](./Phonetic-Algorithms#soundex), and [Metaphone](./Phonetic-Algorithms#metaphone) is seamlessly integrated through a flexible phonetic mapping registry. A highly configurable [normalization and filtering pipeline](./Normalization-&-Filtering) ensures consistent preprocessing across use cases.
 
-The API supports single, batch, and pairwise comparisons, delivering type-safe, detailed results for both precision and reliability. Advanced capabilities like phonetic-aware search, indexing, and comparison empower applications with intelligent matching based on pronunciation.
+The API supports [single, batch, and pairwise comparisons](./Batch-&-Pairwise-Operations), delivering type-safe, detailed results for both precision and reliability. Advanced capabilities like phonetic-aware search, indexing, and comparison empower applications with intelligent matching based on pronunciation.
 
-In addition, the library includes a rich set of text analysis utilities, as well as tools for unified diff generation and difference reporting.
+In addition, the library includes a rich set of [text analysis utilities](./Diff-&-Text-Analysis), as well as tools for unified diff generation and difference reporting.
 
-Designed with modern development in mind, it provides full TypeScript type safety, extensibility, and an asynchronous API, making it ideal for high-performance and scalable workloads.
+Designed with modern development in mind, it provides full TypeScript type safety, extensibility, and an [asynchronous API](./Asynchronous-API), making it ideal for high-performance and scalable workloads.
 
-## Table of Contents
+## Why using CmpStr?
 
-### Getting Started
+CmpStr is designed to provide robust string comparison capabilities while remaining highly modular and extensible. Whether you're building a name matcher, search engine, data cleaner, or NLP tool — it will adapt to your use case.
 
-- [Installation & Setup](./Installation-&-Setup)
-- [Quick Start](./Quick-Start)
-- [API Overview](./API-Overview)
+## Getting Started
 
-### Documentation
+Integrate CmpStr into your project — ready to go in just a few minutes. [Install the npm package](./Installation-&-Setup), import the CmpStr library and use all the functions offered by the API. CmpStr is available for [browser environments](./Installation-&-Setup#browser), supports both [ESM](./Installation-&-Setup#typescript--esm) and [CommonJS](./Installation-&-Setup#commonjs) and does not require any third-party packages.
 
-- [Metrics & Algorithms](./Metrics-&-Algorithms)
-- [Phonetic Algorithms](./Phonetic-Algorithms)
-- [Normalization & Filtering](./Normalization-&-Filtering)
-- [Batch & Pairwise Operations](./Batch-&-Pairwise-Operations)
-- [Asynchronous API](./Asynchronous-API)
-- [Diff & Text Analysis](./Diff-&-Text-Analysis)
-- [Extending CmpStr](./Extending-CmpStr)
-
-### Project Management
-
-- [FAQ & Troubleshooting](./FAQ-&-Troubleshooting)
-- [Changelog](./Changelog)
-- [License & Credits](./License-&-Credits)
+Read the [guide to get started quickly](./Quick-Start) and learn how CmpStr can be used in different settings. Questions or problems? Use the [FAQ](./FAQ) or [open an issue](https://github.com/komed3/cmpstr/issues). Find out what's changed with the latest release by checking out [the changelog](./Changelog).
