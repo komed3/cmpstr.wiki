@@ -1,12 +1,8 @@
-Welcome to **CmpStr**, a highly customizable and extensible string comparison toolkit for JavaScript and TypeScript. It’s designed to support both fuzzy matching and exact comparison scenarios, including phonetic algorithms, advanced normalization, and real-time diffing.
+Welcome to **CmpStr**, a [highly customizable and extensible](./Extending-CmpStr) string comparison toolkit for JavaScript written in TypeScript. It’s designed to support both [fuzzy matching](./Metrics-&-Algorithms) and exact comparison scenarios, including [phonetic algorithms](./Phonetic-Algorithms), [advanced normalization](./Normalization-&-Filtering) and [phonetic algorithms](./Phonetic-Algorithms) alongside with [text analysis and diffing](./Diff-&-Text-Analysis).
 
-This guide will walk you through the most essential features, so you can get up and running within minutes.
+**This guide will walk you through the most essential features, so you can get up and running within minutes.**
 
-For detailed reference documentation, please visit the [API Overview](./API-Overview) and explore the other Wiki pages.
-
-## Why use CmpStr?
-
-CmpStr is designed to provide robust string comparison capabilities while remaining highly modular and extensible. Whether you're building a name matcher, search engine, data cleaner, or NLP tool — it will adapt to your use case.
+For detailed reference documentation, please visit the [API Overview](./API-Overview).
 
 ## Installation
 
@@ -27,44 +23,50 @@ The core entry point of the library is the `CmpStr` class. It accepts a list of 
 ```ts
 import { CmpStr } from 'cmpstr';
 
-const cmp = new CmpStr( [ 'hello', 'hola' ], 'levenshtein', {
-  normalizeFlags: 'i' // case-insensitive
+const cmp = CmpStr.create( {
+  metric: 'levenshtein', // use Levenshtein distance
+  flags: 'i' // case-insensitive
 } );
 
-console.log( cmp.test( 'Hallo' ) );
-// { source: 'hello', target: 'hallo', match: 0.8 }
+console.log( cmp.test( 'hello', 'Hallo' ) );
+// { source: 'hello', target: 'Hallo', match: 0.8 }
 
-console.log( cmp.test( 'Hallo', { raw: true } ) );
-// { metric: 'levenshtein', a: 'hello', b: 'hallo', res: 0.8, raw: { dist: 1, maxLen: 5 } }
+console.log( cmp.batchTest( [ 'hello', 'hola' ], 'Hallo', { raw: true } ) );
+/**
+ * [
+ *   { metric: 'levenshtein', a: 'hello', b: 'Hallo', res: 0.8, raw: { dist: 1, maxLen: 5 } },
+ *   { metric: 'levenshtein', a: 'hola', b: 'Hallo', res: 0.4, raw: { dist: 3, maxLen: 5 } }
+ * ]
+ */
 
-console.log( cmp.compare( 'Hallo' ) );
+console.log( cmp.compare( 'hello', 'Hallo' ) );
 // 0.8
 ```
 
-Here, the input string `"Hallo"` is normalized (case-insensitive), and compared to the first of the provided candidates using `.test()`. With `.compare()` you will only get the single comparision value `(0..1)`.
+Here, the input strings are normalized (case-insensitive) and then compared using `.test()` (single run) and `.batchTest()`. With `.compare()` you will only get the single comparision similarity value `(0..1)`.
 
 For full feature descriptions visit [API Overview](./API-Overview).
 
 ### Asynchronous Usage
 
-For larger datasets or I/O-heavy workflows (e.g. when integrating into APIs or database queries), you can use the asynchronous variant:
+For larger datasets or I/O-heavy workflows (e.g., when integrating into APIs or database queries), you can use the asynchronous API:
 
 ```ts
 import { CmpStrAsync } from 'cmpstr';
 
-const cmp = new CmpStrAsync( [
+const cmp = CmpStrAsync.create().setProcessors( {
+  phonetic: { algo: 'soundex' }
+} );
+
+const result = await cmp.searchAsync( 'Maier', [
   'Meyer', 'Müller', 'Miller', 'Meyers', 'Meier'
 ] );
-
-cmp.setPhonetic( 'soundex' );
-
-const result = await cmp.phoneticSearchAsync( 'Maier' );
 
 console.log( result );
 // [ 'Meyer', 'Meier' ]
 ```
 
-The async variant supports the same API as `CmpStr`, but allows for `await`able methods and more scalable logic. You can use `.searchAsync()`, `.testAsync()`, `.phoneticSearchAsync()`, and many more to process data in non-blocking workflows.
+The async variant supports the same API as `CmpStr`, but allows for `await`able methods and more scalable logic. You can use `.searchAsync()`, `.testAsync()`, `.phoneticIndexAsync()` and many more to process data in non-blocking workflows.
 
 Visit [Asynchronous API](./Asynchronous-API) for a detailled API overview.
 
@@ -120,7 +122,7 @@ Please note that faulty, unusable or even missing results may occur on some plat
 
 CmpStr goes beyond simple comparisons. It offers tools for performing in-depth analyses without installing other third-party packages:
 
-- DiffChecker – character-by-character differences, optionally normalized
 - TextAnalyzer – analyzes token frequency, length, uniqueness, etc.
+- DiffChecker – line by line or word-based differences
 
 More about it, visit [Diff & Text Analysis](./Diff-&-Text-Analysis).
