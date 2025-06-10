@@ -1,1 +1,1 @@
-**CmpStr 3.0** &nbsp;&nbsp;/&nbsp;&nbsp; [API Overview](./API-Overview) • [FAQ](./FAQ) • [npm Package](https://npmjs.com/package/cmpstr)
+**CmpStr 3.0** &nbsp;&nbsp;/&nbsp;&nbsp; [API Overview](./API-Overview) • [FAQ](./FAQ) • [npm Package](https://npmjs.com/package/cmpstr) • [jsDelivr](https://www.jsdelivr.com/package/npm/cmpstr)
