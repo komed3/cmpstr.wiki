@@ -18,6 +18,6 @@ CmpStr is a lightweight, fast and well performing package for calculating string
 
 **Project Management**
 
-[FAQ & Troubleshooting](./FAQ-&-Troubleshooting)  
+[FAQ & Troubleshooting](./FAQ)  
 [Changelog](./Changelog)  
 [License & Credits](./License-&-Credits)
