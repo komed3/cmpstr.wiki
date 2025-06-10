@@ -1,6 +1,6 @@
 **CmpStr** is available as an **npm package** and can be used in a variety of JavaScript environments including modern ESM-based projects, legacy CommonJS systems, and in the browser via UMD or ESM bundles. This page guides you through the installation process and outlines the different usage options.
 
-If you're unsure which format to use, ESM is recommended if your environment supports it. The ESM and UMD builds are pre-optimized and minified for production use.
+If you're unsure which format to use, ESM is recommended if your environment supports it. The ESM and UMD bundles are optimized and minified for production use.
 
 ## Install via npm
 
@@ -49,8 +49,8 @@ Use the UMD bundle for compatibility with older scripts or when not using a bund
 ```html
 <script src="./dist/CmpStr.umd.min.js"></script>
 <script>
-  const cmp = new CmpStr.CmpStr( 'kitten', 'levenshtein' );
-  console.log( cmp.compare( 'sitting' ) );
+  const cmp = CmpStr.CmpStr.create().setMetric( 'levenshtein' );
+  console.log( cmp.compare( 'kitten', 'sitting' ) );
 </script>
 ```
 
@@ -64,12 +64,12 @@ Use the ESM bundle for modern browsers that support ES modules:
 <script type="module">
   import { CmpStr } from './dist/CmpStr.esm.min.js';
 
-  const cmp = new CmpStr( 'kitten', 'levenshtein' );
-  console.log( cmp.compare( 'sitting' ) );
+  const cmp = CmpStr.create().setMetric( 'levenshtein' );
+  console.log( cmp.compare( 'kitten', 'sitting' ) );
 </script>
 ```
 
-Note: ESM imports are scoped and won't pollute the global namespace.
+**Note:** ESM imports are scoped and won't pollute the global namespace.
 
 ## Load from CDN (jsDelivr)
 
@@ -89,8 +89,8 @@ You can also load CmpStr directly from a CDN without installing it locally. This
 </script>
 ```
 
-Tip: You can lock to a specific version for long-term stability:
+Tip: You can lock to a specific version for long-term stability using jsDelivr:
 
-```
-https://cdn.jsdelivr.net/npm/cmpstr@3.0.0/dist/CmpStr.umd.min.js
+```html
+<script src="https://cdn.jsdelivr.net/npm/cmpstr@3.0.0/dist/CmpStr.umd.min.js"></script>
 ```
