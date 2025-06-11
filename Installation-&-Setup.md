@@ -88,9 +88,3 @@ You can also load CmpStr directly from a CDN without installing it locally. This
   import { CmpStr } from 'https://cdn.jsdelivr.net/npm/cmpstr/dist/CmpStr.esm.min.js';
 </script>
 ```
-
-Tip: You can lock to a specific version for long-term stability using jsDelivr:
-
-```html
-<script src="https://cdn.jsdelivr.net/npm/cmpstr@3.0.0/dist/CmpStr.umd.min.js"></script>
-```
