@@ -66,3 +66,16 @@ Internally, options are deeply merged and accessed using dot-notation paths, mak
 
 - `clone () : CmpStr`  
   Creates a shallow copy of the current instance, including its configuration.
+
+### Common Configuration Fields
+
+Some of the most relevant configuration keys include:
+
+- `metric` Specifies the [similarity algorithm](./Similarity-Metrics) (e.g., `levenshtein`, `jaroWinkler`, `dice`).
+- `flags` A string controlling [normalization behavior](./Normalization-&-Filtering) (e.g., `i` for case-insensitive, `d` to remove numbers).
+- `processors` An object to define additional preprocessing, such as [phonetic mappings](./Phonetic-Algorithms).
+- `raw` If true, returns detailed result structures, including the metrics raw data.
+- `removeZero` If enabled, filters out results with a similarity score of zero from batch operations.
+- `output` Controls whether the comparison results reflect the original input (`orig`) or the normalized form (`prep`).
+
+By understanding and managing these options, CmpStr can be tailored to a wide variety of matching and comparison tasks with minimal setup.
