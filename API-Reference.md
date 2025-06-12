@@ -79,3 +79,39 @@ Some of the most relevant configuration keys include:
 - `output` Controls whether the comparison results reflect the original input (`orig`) or the normalized form (`prep`).
 
 By understanding and managing these options, CmpStr can be tailored to a wide variety of matching and comparison tasks with minimal setup.
+
+## Metric and Preprocessing Configuration
+
+In order to maintain fine-grained control over the behaviour of CmpStr instances, special methods can be used to set or reset central options such as similarity metrics, normalization and preprocessing.
+
+Like the general configuration methods, all methods in this area can be chained, i.e. they return the instance (`this`) and can be combined in a single expression sequence. This makes setup or specific changes during use particularly easy:
+
+```ts
+const cmp = CmpStr.create()
+  .setMetric( 'levenshtein' )
+  .setFlags( 'i' )
+  .setProcessors( { phonetic: { algo: 'soundex' } } )
+  .setRaw( true );
+```
+
+In this example, a new instance will be created using the Levenshtein distance ignoring upper/lower case, applying phonetic preprocessing based on Soundex and returning complete raw data for comparison.
+
+The following methods are available:
+
+- `setMetric ( name: string ) : this`  
+  Specifies the similarity metric to be used. The value passed must correspond to the name of a supported metric, e.g. ‘jaccard’, ‘jaroWinkler’, ‘dice’, ‘levenshtein’, etc.
+
+- `setFlags ( flags: NormalizeFlags ) : this`  
+  Defines normalization flags, e.g. `i` for case insensitivity or `d` for removing numeric characters. Several flags can be passed in combination.
+
+- `rmvFlags () : this`  
+  Removes set flags from the configuration.
+
+- `setProcessors ( processors: CmpStrProcessors ) : this`  
+  Defines preprocessing options such as phonetic algorithms (`soundex`, `metaphone` etc.). These are automatically applied to both inputs for each comparison.
+
+- `rmvProcessors () : this`  
+  Removes all set preprocessing options from the instance configuration.
+
+- `setRaw ( enable: boolean ) : this`  
+  If activated, CmpStr methods return structured raw data (including the raw data from the used metric). This can be helpful for further analyses.
