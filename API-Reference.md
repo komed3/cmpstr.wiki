@@ -115,3 +115,5 @@ The following methods are available:
 
 - `setRaw ( enable: boolean ) : this`  
   If activated, CmpStr methods return structured raw data (including the raw data from the used metric). This can be helpful for further analyses.
+
+Due to the distinct separation and targeted setting of these parameters, CmpStr instances can be adapted very precisely to specific requirements without having to pass a complete option object each time. The chainability also facilitates a compact and easy-to-read configuration.
