@@ -61,3 +61,28 @@ Metaphone offers a more sophisticated alternative to Soundex, with rules that mo
 CmpStr includes the original BASIC-inspired `en90` mapping from its inventor Lawrence Philips. The default configuration produces unpadded codes of unlimited length without removing duplicates — useful for debugging or detailed linguistic analysis.
 
 _Wikipedia: [Metaphone](https://en.wikipedia.org/wiki/Metaphone)_
+
+## Using Phonetic Algorithms in CmpStr
+
+To enable phonetic preprocessing, set the `phonetic` processor in the options:
+
+```ts
+cmp.setProcessors( { phonetic: { algo: 'metaphone' } } );
+```
+
+All comparison methods (`test()`, `batchTest()`, `pairs()`, etc.) will then operate on the phonetic codes instead of the raw input. The original `input` is preserved in the result object for reference.
+
+You can also compute the phonetic index directly:
+
+```ts
+const code = cmp.phoneticIndex( 'Schmidt', 'cologne' ); // e.g., "862"
+```
+
+To list available phonetic algorithms and mappings:
+
+```ts
+CmpStr.phonetic.list(); // [ 'soundex', 'cologne', 'metaphone' ]
+CmpStr.phonetic.map.list( 'soundex' ); // [ 'en', 'de' ]
+```
+
+To add or manage custom algorithms/mappings, see [Extending CmpStr](./Extending-CmpStr).
