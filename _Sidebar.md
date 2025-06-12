@@ -1,4 +1,4 @@
-CmpStr is a lightweight, fast and well performing package for calculating string similarity.
+[CmpStr](./Home) is a lightweight, fast and well performing package for calculating string similarity.
 
 **Getting Started**
 
