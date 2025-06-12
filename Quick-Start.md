@@ -1,6 +1,4 @@
-Welcome to **CmpStr**, a [highly customizable and extensible](./Extending-CmpStr) string comparison toolkit for JavaScript written in TypeScript. It’s designed to support both [fuzzy matching](./Metrics-&-Algorithms) and exact comparison scenarios, including [phonetic algorithms](./Phonetic-Algorithms), [advanced normalization](./Normalization-&-Filtering) and [phonetic algorithms](./Phonetic-Algorithms) alongside with [text analysis and diffing](./Diff-&-Text-Analysis).
-
-**This guide will walk you through the most essential features, so you can get up and running within minutes.**
+**This guide provides a concise introduction to working with CmpStr**. It covers the essential steps required to install the library, understand its core concepts, and perform basic operations such as string comparison and normalization. The examples are designed to be minimal and practical, allowing you to get started within a few minutes. No prior knowledge of the internal architecture is necessary — the focus is on applying the API in real scenarios.
 
 For detailed reference documentation, please visit the [API Overview](./API-Overview).
 
@@ -16,7 +14,7 @@ You can also load the precompiled browser bundles via [jsDelivr](https://www.jsd
 
 ## Basic Usage
 
-The core entry point of the library is the `CmpStr` class. It accepts a list of known strings (candidates), a matching algorithm, and optional configuration parameters.
+The core entry point of the library is the `CmpStr` class. To perform a basic similarity check, import the CmpStr class and create an instance using the `.create()` method. You can configure the comparison by [specifying a metric](./Similarity-Metrics) (e.g., `levenshtein`) and optional [normalization flags](./Normalization-&-Filtering) such as `i` for case-insensitive matching.
 
 ### Minimal Synchronous Usage
 
@@ -72,57 +70,56 @@ Visit [Asynchronous API](./Asynchronous-API) for a detailled API overview.
 
 ## Core Concepts & Usage Tips
 
-CmpStr offers a modular and layered architecture that encourages configurability. Below are some of the most important features to be aware of.
+CmpStr follows a modular, layered design that emphasizes flexibility and clarity in text comparison workflows. The following concepts are central to working effectively with the library.
 
 ### Normalization & Filtering (Input Preprocessing)
 
-To ensure reliable and consistent results, inputs are typically preprocessed before comparison. This includes trimming, case conversion, removal of diacritics, and more. In addition, more advanced filter functions can be injected into the preprocessor.
+Before any comparison is performed, input strings typically go through a normalization process. This may include operations such as trimming whitespace, converting to lowercase, or removing diacritics. The preprocessing pipeline is configurable, and custom filters can be added as needed to fit specific requirements.
 
 Get informed about using [Normalization & Filtering](./Normalization-&-Filtering).
 
 ### Built-in Algorithms
 
-CmpStr supports a variety of string similarity metrics, each with unique characteristics:
+A range of comparison algorithms is available, each with different behaviors and use cases. Examples include:
 
-- Levenshtein – edit distance based metric
-- Dice-Sørensen – bigram-based similarity
-- Jaro-Winkler – useful for short strings or names
+- [Levenshtein](./MSimilarity-Metrics#levenshtein-distance) – edit distance based metric
+- [Dice-Sørensen](./Similarity-Metrics#dice-sørensen-coefficient) – bigram-based similarity
+- [Jaro-Winkler](./Similarity-Metrics#jaro-winkler-distance) – useful for short strings or names
 - and many more
 
-All algorithms follow a common scoring system between `0` (no match) and `1` (perfect match). You can also register your own metric function.
+All metrics return scores on a normalized scale from `0` (no similarity) to `1` (identical). You can also register [custom metric functions](./Extending-CmpStr) if needed.
 
-More details available under [Metrics & Algorithms](./Metrics-&-Algorithms).
+More details available under [Similarity Metrics](./Similarity-Metrics).
 
 ## Profiling & Diagnostics
 
-CmpStr supports performance profiling via its own `Profiler`. This is especially useful in environments where precision and performance matter, such as search engines or identity resolution systems. The profiler is written for memory efficiency and performance, works in all environments and has no significant impact on the speed of processing. Time data is always given in milliseconds (ms) and the memory usage in bytes. Disabled by default, the profiler can be activated with the following command and will then be available for all modules:
+CmpStr includes a built-in profiler that can be used to gather performance and diagnostic data. This is particularly useful in contexts where execution time and resource usage are relevant, such as search systems or identity matching workflows.
+
+The profiler is memory-efficient and designed for minimal runtime overhead. It collects data across all modules and works in both Node.js and browser environments. Timing results are reported in milliseconds (ms), and memory usage in bytes. Note that memory data may be unavailable or inaccurate in some browsers or restricted environments. In such cases, memory usage defaults to `0`.
+
+The profiler is disabled by default. To activate it:
 
 ```ts
 CmpStr.profiler.enable();
 ```
 
-To retrieve a complete, structured report, get the last entry from the profiler log or empty the profiler cache, use the following utilities:
+You can retrieve diagnostic data using the following methods:
 
 ```ts
-CmpStr.profiler.report(); // full report
-CmpStr.profiler.last(); // last profiler entry
-CmpStr.profiler.clear(); // clear cache
+CmpStr.profiler.report(); // full report (array of entries)
+CmpStr.profiler.last();   // most recent entry
+CmpStr.profiler.clear();  // reset log
+CmpStr.profiler.total();  // summary of total time and memory
+// Example: { time: 0.38, mem: 25696 }
 ```
 
-The following command can be used to display the time and total memory utilization of all logged events:
-
-```ts
-CmpStr.profiler.total();
-// { time: 0.3796…, mem: 25696 }
-```
-
-Please note that faulty, unusable or even missing results may occur on some platforms or in certain browser environments when measuring memory consumption. Fallback is always `0` in this case.
+Profiling can be enabled at any time during runtime and remains active until explicitly disabled again.
 
 ## Diffing & Text Analysis
 
-CmpStr goes beyond simple comparisons. It offers tools for performing in-depth analyses without installing other third-party packages:
+CmpStr also includes additional utilities for text-based analysis and comparison. While not central to the core comparison functionality, these modules can be useful in various scenarios without requiring external dependencies:
 
-- TextAnalyzer – analyzes token frequency, length, uniqueness, etc.
-- DiffChecker – line by line or word-based differences
+- **TextAnalyzer** – analyzes token frequency, length, reading time, histograms, etc.
+- **DiffChecker** – highlights differences between strings, either line-by-line or word-based
 
 More about it, visit [Diff & Text Analysis](./Diff-&-Text-Analysis).
