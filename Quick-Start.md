@@ -1,6 +1,6 @@
 **This guide provides a concise introduction to working with CmpStr**. It covers the essential steps required to install the library, understand its core concepts, and perform basic operations such as string comparison and normalization. The examples are designed to be minimal and practical, allowing you to get started within a few minutes. No prior knowledge of the internal architecture is necessary — the focus is on applying the API in real scenarios.
 
-For detailed reference documentation, please visit the [API Overview](./API-Overview).
+For detailed reference documentation, please visit the [API Reference](./API-Reference).
 
 ## Installation
 
@@ -43,7 +43,7 @@ console.log( cmp.compare( 'hello', 'Hallo' ) );
 
 Here, the input strings are normalized (case-insensitive) and then compared using `.test()` (single run) and `.batchTest()`. With `.compare()` you will only get the single comparision similarity value `(0..1)`.
 
-For full feature descriptions visit [API Overview](./API-Overview).
+For full feature descriptions visit [API Reference](./API-Reference).
 
 ### Asynchronous Usage
 
@@ -66,7 +66,7 @@ console.log( result );
 
 The async variant supports the same API as `CmpStr`, but allows for `await`able methods and more scalable logic. You can use `.searchAsync()`, `.testAsync()`, `.phoneticIndexAsync()` and many more to process data in non-blocking workflows.
 
-Visit [Asynchronous API](./Asynchronous-API) for a detailled API overview.
+Visit [Asynchronous API](./Asynchronous-API) for a detailled API reference.
 
 ## Core Concepts & Usage Tips
 
