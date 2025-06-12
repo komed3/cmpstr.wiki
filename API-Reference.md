@@ -216,3 +216,25 @@ The CmpStr API is designed with flexibility in mind, offering consistent and pre
 - `CmpStrResult` This is the default structured result returned by most comparison methods. It includes: `{ source: string; target: string; match: number; }`. It is ideal for practical matching and user-facing feedback, balancing clarity with performance.
 - `MetricResultSingle` Returned when `raw` mode is enabled or when using metric methods directly. This represents the internal result object returned by the underlying metric implementation and may include additional metadata, distance scores, or alignment information depending on the metric.
 - `MetricResultBatch` A batch-level result, consisting of an array of `MetricResultSingle` objects. Used when working with `raw` metric output in multi-string comparisons. This format is well-suited for diagnostics, performance profiling, or advanced filtering scenarios.
+
+## Example Usage
+
+Here you will find a simple usage example that showcases some of the methods:
+
+```ts
+import { CmpStr } from 'cmpstr';
+
+const cmp = CmpStr.create( { metric: 'levenshtein', flags: 'i' } );
+
+const result = cmp.test( 'kITTen', 'Sitting' );
+// result: { source: 'kITTen', target: 'Sitting', match: 0.57142… }
+
+const batch = cmp.batchTest( [ 'hello', 'Hallo' ], [ 'hey', 'hola' ] );
+// batch: [ { source: 'hello', target: 'hey', match: 0.4 }, … ]
+
+const sorted = cmp.batchSorted( [ 'foo', 'bar' ], [ 'baz', 'foo' ] );
+// sorted: [ { source: 'foo', target: 'foo', match: 1 }, … ]
+
+const matrix = cmp.matrix( [ 'foo', 'bar', 'baz' ] );
+// matrix: [ [ 1, 0, 0 ], [ 0, 1, 0.666… ], [ 0, 0.666…, 1 ] ]
+```
