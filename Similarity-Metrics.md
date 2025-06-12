@@ -26,7 +26,7 @@ To use it in CmpStr, set the metric to `damerau`.
 
 _Wikipedia: [Damerau–Levenshtein distance](https://en.wikipedia.org/wiki/Damerau%E2%80%93Levenshtein_distance)_
 
-### Jaro-Winkler Similarity
+### Jaro-Winkler Distance
 
 The Jaro-Winkler similarity focuses on the number and order of common characters between two strings, with increased weight given to common prefixes. It’s particularly effective for name matching or deduplication tasks where slight differences at the end of strings can be tolerated.
 
@@ -97,3 +97,9 @@ The q-Gram distance calculates the number of shared substrings (q-grams) of fixe
 To use it in CmpStr, set the metric to `qGram`.
 
 _Wikipedia: [n-gram](https://en.wikipedia.org/wiki/N-gram)_
+
+## Further Reading
+
+For details on how to register or extend custom metrics, see the [corresponding Wiki page](./Extending-CmpStr).
+
+For advanced configuration options, refer to the [API reference](./API-Reference).
