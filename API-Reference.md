@@ -238,3 +238,12 @@ const sorted = cmp.batchSorted( [ 'foo', 'bar' ], [ 'baz', 'foo' ] );
 const matrix = cmp.matrix( [ 'foo', 'bar', 'baz' ] );
 // matrix: [ [ 1, 0, 0 ], [ 0, 1, 0.666… ], [ 0, 0.666…, 1 ] ]
 ```
+
+## Notes
+
+- All methods are chainable where applicable.
+- Options can be set globally on the instance or per call.
+- By default, all results are formatted as `{ source, target, match }`. Set `raw: true` in options to receive raw metric results.
+- For [asynchronous processing](./Asynchronous-API), use `CmpStrAsync`.
+
+Refer to the other Wiki pages for details on [metrics](./Similarity-Metrics), [phonetic algorithms](./Phonetic-Algorithms), [normalization](./Normalization-&-Filtering), and [advanced usage](./Extending-CmpStr).
