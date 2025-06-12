@@ -33,3 +33,31 @@ const cmp = CmpStr.create().setProcessors( {
   phonetic: { algo: 'soundex', opt: { map: 'de', length: 6 } }
 } );
 ```
+
+## Built-in Phonetic Algorithms in CmpStr
+
+CmpStr provides several built-in phonetic algorithms as listed below.
+
+### Soundex (`soundex`)
+
+Soundex is one of the oldest phonetic algorithms, designed to encode English words based on how they sound rather than how they are written. It works by retaining the first letter of a word and mapping subsequent consonants to digits according to predefined rules, while vowels and some consonants are ignored. Soundex is particularly common in genealogical applications and name-matching systems.
+
+CmpStr supports both English and German variants of Soundex, selectable via the map option (`en` for English, `de` for German). You can also customize the length of the resulting code (default is `4`), define a padding character if necessary, and choose whether to remove duplicate codes across multiple words. The word delimiter (by default, a `space`) controls how multi-word strings are processed.
+
+_Wikipedia: [Soundex](https://en.wikipedia.org/wiki/Soundex)_
+
+### Cologne Phonetics (`cologne`)
+
+Also known as _Kölner Phonetik_, this algorithm is optimized specifically for the German language. Cologne phonetics assigns numeric values to individual letters based on pronunciation patterns common in German, making it ideal for comparing names, addresses, or terms in German-speaking contexts.
+
+In CmpStr, this algorithm is available under the ID `cologne` with a single mapping (`default`). Like other phonetic modules, it allows you to define a word delimiter and choose whether to eliminate duplicate phonetic codes from multi-word input. The output length is unlimited by default but can be capped using the length option. This algorithm is recommended for all German-language projects requiring phonetic normalization.
+
+_Wikipedia: [Cologne phonetics](https://en.wikipedia.org/wiki/Cologne_phonetics)_
+
+### Metaphone (`metaphone`)
+
+Metaphone offers a more sophisticated alternative to Soundex, with rules that more accurately reflect English pronunciation. It handles consonant groups, silent letters, and vowel sounds with greater nuance, making it especially useful for search engines, spelling correction, and general-purpose English-language fuzzy matching.
+
+CmpStr includes the original BASIC-inspired `en90` mapping from its inventor Lawrence Philips. The default configuration produces unpadded codes of unlimited length without removing duplicates — useful for debugging or detailed linguistic analysis.
+
+_Wikipedia: [Metaphone](https://en.wikipedia.org/wiki/Metaphone)_
