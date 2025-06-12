@@ -2,9 +2,49 @@ Here, all releases, updates, improvements and bug fixes during the lifecycle of 
 
 The change log serves as a historical reference, a guide for upgrades and helps users to understand what has changed, why it has changed and how to adapt to new versions.
 
+## vers. 3.0
+
+### ✅ [`3.0.0`](https://github.com/komed3/cmpstr/releases/tag/v3.0.0) – Jun 12, 2025
+
+**Version 3.0** marks a complete architectural overhaul of the CmpStr package and initiates its final and stable development phase. This release introduces a **fully rewritten, object-oriented codebase**, now developed entirely in **TypeScript**. The transition enables strict type safety across all components and significantly improves integration in modern development environments, particularly when used with type-aware IDEs.
+
+> [!WARNING]
+> **Breaking Change Notice:** This release introduces a fully redesigned API. All method names, return types, and usage patterns have been revised. You must update your integration code completely to remain compatible with CmpStr v3.0.
+> 
+> No backward compatibility with earlier versions is provided. Please consult the [documentation](https://github.com/komed3/cmpstr/wiki) before upgrading.
+
+**Highlights and Technical Improvements**
+
+- Fully object-oriented design for clean, modular architecture.
+- Modern TypeScript foundation, enabling strong typings, future-proof syntax, and enhanced IDE support.
+- More than ten built-in string similarity metrics, including Levenshtein, Jaro-Winkler, Sørensen-Dice, Cosine, and others.
+- Phonetic algorithms (e.g., Soundex, Metaphone) are now modularized and act as optional preprocessing layers.
+- Flexible metric registry and normalization pipeline, fully configurable and extensible.
+- Efficient internal caching via optimized hash maps (e.g., for normalized strings and repeated metric calls).
+- Diff module included: offers a structured diff view for comparing string differences.
+- Text analysis module for lightweight introspection and profiling of string inputs.
+- Optimized for speed and memory efficiency, with zero external runtime dependencies.
+- Flat and minimal installation – a single package, ready to use without additional configuration.
+
+**API Modernization**
+
+All core functionalities are now provided via a streamlined and consistent API, available in both synchronous and asynchronous variants. Features include:
+
+- Fine-grained control over normalization, phonetic preprocessing, and metric scoring.
+- Full batch, pairwise, and matrix-based comparisons.
+- Threshold-based filtering and top-N matching operations.
+- Static utilities for filter, metric, and phonetic registry management.
+- Strong separation of concerns between data processing and metric computation.
+
+Version `3.0.x` is stable, maintainable, and designed for long-term use in both small-scale applications and large-scale text analytics pipelines. While this version requires a significant migration from previous releases, it lays the groundwork for a reliable and efficient string comparison framework suitable for modern development needs.
+
+Please refer to the [quick start guide](./Quick-Start) and [API reference](./API-Reference) for more details.
+
+Full Changelog: [`v2.0.3...v3.0.0`](https://github.com/komed3/cmpstr/compare/v2.0.3...v3.0.0)
+
 ## vers. 2.0
 
-### :warning: [`2.0.3`](https://github.com/komed3/cmpstr/releases/tag/v2.0.3) – Apr 9, 2025
+### ⚠️ [`2.0.3`](https://github.com/komed3/cmpstr/releases/tag/v2.0.3) – Apr 9, 2025
 
 This minor release fixes issues related to the TypeScript declaration and reworks the listFilter method.
 
@@ -15,7 +55,7 @@ Changes & Fixes
 
 Full Changelog: [`v2.0.2...v2.0.3`](https://github.com/komed3/cmpstr/compare/v2.0.2...v2.0.3)
 
-### :x: [`2.0.2`](https://github.com/komed3/cmpstr/releases/tag/v2.0.2) – Apr 8, 2025
+### ❌ [`2.0.2`](https://github.com/komed3/cmpstr/releases/tag/v2.0.2) – Apr 8, 2025
 
 This release introduces several optimizations, new features and bug fixes to improve the performance, usability, and flexibility of the CmpStr package.
 
@@ -33,13 +73,13 @@ Changes & Fixes
 
 Full Changelog: [`v2.0.1...v2.0.2`](https://github.com/komed3/cmpstr/compare/v2.0.1...v2.0.2)
 
-### :x: [`2.0.1`](https://github.com/komed3/cmpstr/releases/tag/v2.0.1) – Apr 7, 2025
+### ❌ [`2.0.1`](https://github.com/komed3/cmpstr/releases/tag/v2.0.1) – Apr 7, 2025
 
 This minor release introduces TypeScript definitions for the CmpStr package, improving type safety and enhancing the developer experience. Developers using TypeScript or modern IDEs will now benefit from autocompletion, inline documentation, and compile-time error checking.
 
 Full Changelog: [`v2.0.0...v2.0.1`](https://github.com/komed3/cmpstr/compare/v2.0.0...v2.0.1)
 
-### :x: [`2.0.0`](https://github.com/komed3/cmpstr/releases/tag/v2.0.0) – Apr 7, 2025
+### ❌ [`2.0.0`](https://github.com/komed3/cmpstr/releases/tag/v2.0.0) – Apr 7, 2025
 
 The cmpstr package has been completely reworked to provide a more powerful, flexible, and user-friendly experience.
 
@@ -66,7 +106,7 @@ Full Changelog: [`v1.0.3...v2.0.0`](https://github.com/komed3/cmpstr/compare/v1.
 
 ## vers. 1.0
 
-### :x: [`1.0.3`](https://github.com/komed3/cmpstr/releases/tag/v1.0.3) – Dec 27, 2023
+### ❌ [`1.0.3`](https://github.com/komed3/cmpstr/releases/tag/v1.0.3) – Dec 27, 2023
 
 **Patch notes:**
 
@@ -74,7 +114,7 @@ Full Changelog: [`v1.0.3...v2.0.0`](https://github.com/komed3/cmpstr/compare/v1.
 
 Full Changelog: [`v1.0.2...v1.0.3`](https://github.com/komed3/cmpstr/compare/v1.0.2...v1.0.3)
 
-### :x: [`1.0.2`](https://github.com/komed3/cmpstr/releases/tag/v1.0.2) – Oct 23, 2023
+### ❌ [`1.0.2`](https://github.com/komed3/cmpstr/releases/tag/v1.0.2) – Oct 23, 2023
 
 **Patch notes:**
 
@@ -83,6 +123,6 @@ Full Changelog: [`v1.0.2...v1.0.3`](https://github.com/komed3/cmpstr/compare/v1.
 
 Full Changelog: [`v1.0.1...v1.0.2`](https://github.com/komed3/cmpstr/compare/v1.0.1...v1.0.2)
 
-### :x: [`1.0.1`](https://github.com/komed3/cmpstr/releases/tag/v1.0.1) – Oct 22, 2023
+### ❌ [`1.0.1`](https://github.com/komed3/cmpstr/releases/tag/v1.0.1) – Oct 22, 2023
 
 Initial release of the CmpStr library for calculating string similarity.
