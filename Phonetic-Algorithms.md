@@ -15,3 +15,21 @@ Phonetic algorithms in CmpStr are implemented as subclasses of the abstract `Pho
 - **Index generation:** The algorithm processes each word, applies mappings and rules, and generates a phonetic code (the "index").
 
 Mappings and rules are language- and algorithm-specific. The phonetic index is typically a string (or array of strings) that represents the pronunciation of the input.
+
+## Configuration Options
+
+Phonetic algorithms accept the following options (see `PhoneticOptions`):
+
+- `map` The mapping ID to use (see below).
+- `delimiter` Delimiter for splitting/joining words (default: `space`).
+- `length` Maximum length of the output code (`-1` for unlimited).
+- `pad` Padding character for output codes.
+- `dedupe` Whether to remove duplicate codes in the output.
+
+Example:
+
+```ts
+const cmp = CmpStr.create().setProcessors( {
+  phonetic: { algo: 'soundex', opt: { map: 'de', length: 6 } }
+} );
+```
