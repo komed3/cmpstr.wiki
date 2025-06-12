@@ -4,7 +4,7 @@ CmpStr targets applications for development and research environments and offers
 
 ## Introduction
 
-CmpStr provides a [uniform interface](./API-Reference) for similarity calculations, distance measurements and comparison operations. The [extensible metrics system](./Similarity-Metrics) includes numerous methods such as [Levenshtein](./Similarity-Metrics#levenshtein-distance), [Jaro-Winkler](./Similarity-Metrics#jaro-winkler-distance), [Cosine](./Similarity-Metrics#cosine-similarity), [Dice](./Similarity-Metrics#dice-sørensen-coefficient), [Hamming](./Similarity-Metrics#hamming-distance) or the [Longest Common Subsequence](./Similarity-Metrics#lcs) (LCS).
+CmpStr provides a [uniform interface](./API-Reference) for similarity calculations, distance measurements and comparison operations. The [extensible metrics system](./Similarity-Metrics) includes numerous methods such as [Levenshtein](./Similarity-Metrics#levenshtein-distance), [Jaro-Winkler](./Similarity-Metrics#jaro-winkler-distance), [Cosine](./Similarity-Metrics#cosine-similarity), [Dice](./Similarity-Metrics#dice-sørensen-coefficient), [Hamming](./Similarity-Metrics#hamming-distance) or the [Longest Common Subsequence](./Similarity-Metrics#longest-common-subsequence-lcs) (LCS).
 
 It also supports a range of [phonetic methods](./Phonetic-Algorithms) such as [Cologne Phonetics](./Phonetic-Algorithms#cologne-phonetics), [Soundex](./Phonetic-Algorithms#soundex) and [Metaphone](./Phonetic-Algorithms#metaphone). A customizable registration structure facilitates the management of phonetic mappings. A flexible [normalization and filtering pipeline](./Normalization-&-Filtering) ensures consistent pre-processing steps.
 
