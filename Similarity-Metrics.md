@@ -33,3 +33,67 @@ The Jaro-Winkler similarity focuses on the number and order of common characters
 To use it in CmpStr, set the metric to `jaroWinkler`.
 
 _Wikipedia: [Jaro–Winkler distance](https://en.wikipedia.org/wiki/Jaro%E2%80%93Winkler_distance)_
+
+### Dice-Sørensen Coefficient
+
+The Dice coefficient compares the bigram (2-character substring) overlap between two strings. The formula emphasizes shared character sequences and is frequently used in information retrieval and string clustering scenarios.
+
+To use it in CmpStr, set the metric to `dice`.
+
+_Wikipedia: [Dice-Sørensen Coefficient](https://en.wikipedia.org/wiki/Dice-S%C3%B8rensen_coefficient)_
+
+### Jaccard Index
+
+The Jaccard index measures the size of the intersection divided by the union of two sets, typically sets of tokens, characters, or n-grams. This metric is widely used in duplicate detection, clustering algorithms, and even plagiarism detection.
+
+To use it in CmpStr, set the metric to `jaccard`.
+
+_Wikipedia: [Jaccard index](https://en.wikipedia.org/wiki/Jaccard_index)_
+
+### Cosine Similarity
+
+Cosine similarity treats strings as high-dimensional vectors (often based on n-gram frequency) and computes the cosine of the angle between them. It's particularly useful in natural language processing and document comparison tasks, as it accounts for length normalization.
+
+To use it in CmpStr, set the metric to `cosine`.
+
+_Wikipedia: [Cosine similarity](https://en.wikipedia.org/wiki/Cosine_similarity)_
+
+### Hamming Distance
+
+The Hamming distance measures the number of differing characters at corresponding positions between two strings of equal length. It's commonly used in error detection, digital transmission, and bitwise comparison.
+
+To use it in CmpStr, set the metric to `hamming`. Note: strings must be of equal length.
+
+_Wikipedia: [Hamming distance](https://en.wikipedia.org/wiki/Hamming_distance)_
+
+### Longest Common Subsequence (LCS)
+
+The Longest Common Subsequence identifies the longest series of characters that appear left-to-right (but not necessarily contiguously) in both strings. It’s widely used in tools like diff, in version control systems, and in bioinformatics.
+
+To use it in CmpStr, set the metric to `lcs`.
+
+_Wikipedia: [Longest common subsequence](https://en.wikipedia.org/wiki/Longest_common_subsequence)_
+
+### Needleman-Wunsch Algorithm
+
+The Needleman-Wunsch algorithm is a dynamic programming method for global sequence alignment. Unlike Levenshtein, it considers gap penalties and scoring matrices, making it ideal for biological sequence alignment such as DNA or protein chains.
+
+To use it in CmpStr, set the metric to `needlemanWunsch`.
+
+_Wikipedia: [Needleman–Wunsch algorithm](https://en.wikipedia.org/wiki/Needleman%E2%80%93Wunsch_algorithm)_
+
+### Smith-Waterman Algorithm
+
+The Smith-Waterman algorithm performs local alignment by identifying the most similar subsequence between two strings, rather than aligning the entire sequences. This makes it useful in bioinformatics when comparing conserved regions in genes or proteins.
+
+To use it in CmpStr, set the metric to `smithWaterman`.
+
+_Wikipedia: [Smith–Waterman algorithm](https://en.wikipedia.org/wiki/Smith%E2%80%93Waterman_algorithm)_
+
+### q-Gram Distance
+
+The q-Gram distance calculates the number of shared substrings (q-grams) of fixed length `q`. It’s often used in approximate string matching and has advantages in performance for indexing-based searches.
+
+To use it in CmpStr, set the metric to `qGram`.
+
+_Wikipedia: [n-gram](https://en.wikipedia.org/wiki/N-gram)_
