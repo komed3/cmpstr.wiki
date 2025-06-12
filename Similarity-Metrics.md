@@ -56,13 +56,21 @@ Cosine similarity treats strings as high-dimensional vectors (often based on n-g
 
 To use it in CmpStr, set the metric to `cosine`.
 
+**Options:**
+
+- `delimiter` The character to split terms (default `space`).
+
 _Wikipedia: [Cosine similarity](https://en.wikipedia.org/wiki/Cosine_similarity)_
 
 ### Hamming Distance
 
 The Hamming distance measures the number of differing characters at corresponding positions between two strings of equal length. It's commonly used in error detection, digital transmission, and bitwise comparison.
 
-To use it in CmpStr, set the metric to `hamming`. Note: strings must be of equal length.
+To use it in CmpStr, set the metric to `hamming`. **Note:** strings must be of equal length.
+
+**Options:**
+
+- `pad` If the strings have different lengths, the shorter one is filled with these characters.
 
 _Wikipedia: [Hamming distance](https://en.wikipedia.org/wiki/Hamming_distance)_
 
@@ -80,6 +88,12 @@ The Needleman-Wunsch algorithm is a dynamic programming method for global sequen
 
 To use it in CmpStr, set the metric to `needlemanWunsch`.
 
+**Options:**
+
+- `match` Score if the sequences are identical (default `1`).
+- `mismatch` Penalty when the characters are different (default `-1`).
+- `gap` Penalty for a space inserting to align (default `-1`).
+
 _Wikipedia: [Needleman–Wunsch algorithm](https://en.wikipedia.org/wiki/Needleman%E2%80%93Wunsch_algorithm)_
 
 ### Smith-Waterman Algorithm
@@ -88,6 +102,12 @@ The Smith-Waterman algorithm performs local alignment by identifying the most si
 
 To use it in CmpStr, set the metric to `smithWaterman`.
 
+**Options:**
+
+- `match` Score if the sequences are identical (default `2`).
+- `mismatch` Penalty when the characters are different (default `-1`).
+- `gap` Penalty for a space inserting to align (default `-2`).
+
 _Wikipedia: [Smith–Waterman algorithm](https://en.wikipedia.org/wiki/Smith%E2%80%93Waterman_algorithm)_
 
 ### q-Gram Distance
@@ -95,6 +115,10 @@ _Wikipedia: [Smith–Waterman algorithm](https://en.wikipedia.org/wiki/Smith%E2%
 The q-Gram distance calculates the number of shared substrings (q-grams) of fixed length `q`. It’s often used in approximate string matching and has advantages in performance for indexing-based searches.
 
 To use it in CmpStr, set the metric to `qGram`.
+
+**Options:**
+
+- `q` Defines the length of the q-grams used by the algorithm (default `2`).
 
 _Wikipedia: [n-gram](https://en.wikipedia.org/wiki/N-gram)_
 
