@@ -201,3 +201,18 @@ The CmpStr class also exposes a set of static utilities that provide advanced fu
 
 - `CmpStr.clearCache`  
   Clears internal caches used by the normalizer, metric system, and phonetic processor modules. This is useful for development, debugging, or dynamic updates in long-running processes.
+
+## Parameters and Return Types
+
+The CmpStr API is designed with flexibility in mind, offering consistent and predictable input and output types across all core and utility methods. This allows developers to work with both individual strings and string collections, and to adapt result processing to the level of detail required.
+
+### Input Types
+
+- `MetricInput` Mostly all comparison methods accept either a single string or an array of strings (`string[]`) as input. This applies to both the `a` and `b` parameters. Internally, these are normalized to consistent array formats, allowing batch comparisons, one-to-many checks, or full matrix evaluations.
+- `CmpStrOptions` Many methods optionally accept a configuration object that overrides instance-level settings for a specific call. This object can include a custom metric, normalization flags, processor settings, phonetic parameters, and more. It provides fine-grained control over each operation without affecting the global configuration.
+
+### Return Types
+
+- `CmpStrResult` This is the default structured result returned by most comparison methods. It includes: `{ source: string; target: string; match: number; }`. It is ideal for practical matching and user-facing feedback, balancing clarity with performance.
+- `MetricResultSingle` Returned when `raw` mode is enabled or when using metric methods directly. This represents the internal result object returned by the underlying metric implementation and may include additional metadata, distance scores, or alignment information depending on the metric.
+- `MetricResultBatch` A batch-level result, consisting of an array of `MetricResultSingle` objects. Used when working with `raw` metric output in multi-string comparisons. This format is well-suited for diagnostics, performance profiling, or advanced filtering scenarios.
