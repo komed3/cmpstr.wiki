@@ -93,3 +93,13 @@ CmpStr.filter.clear(); // remove all filters globally
 - `priority` Determines the order in which filters are applied (lower number = higher priority, default: `10`).
 - `active` Whether the filter is currently active (default: `true`).
 - `overrideable` Whether the filter can be replaced by another filter with the same `ID` (default: `true`).
+
+## Normalization & Filtering Pipeline
+
+When using CmpStr, normalization and filtering are performed in sequence for all input data before any [metric processing](./Comparison-Modes). The order is:
+
+1. **Normalization** (according to flags)
+2. **Filtering** (all active filters for the relevant `input` hook)
+3. **Phonetic processing** (if configured)
+
+This ensures that all comparison operations are performed on consistently prepared data.
