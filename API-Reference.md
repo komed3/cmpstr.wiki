@@ -117,3 +117,52 @@ The following methods are available:
   If activated, CmpStr methods return structured raw data (including the raw data from the used metric). This can be helpful for further analyses.
 
 Due to the distinct separation and targeted setting of these parameters, CmpStr instances can be adapted very precisely to specific requirements without having to pass a complete option object each time. The chainability also facilitates a compact and easy-to-read configuration.
+
+## Core Comparison Methods
+
+The `CmpStr` class provides a variety of [comparison methods](./Comparison-Modes) designed to handle both simple string comparisons and more complex batch operations. All methods are built on a consistent interface and support instance-level configuration, which can be temporarily overridden using method-level options.
+
+Each method accepts at least the following parameters:
+
+- `a` The source input — either a single string or an array of strings.
+- `b` The target input — also a string or array of strings.
+- `opt` (optional) A configuration object that temporarily overrides instance-level options for this specific call.
+
+Internally, all methods apply normalization, preprocessing, and scoring according to the current configuration. The results can either be returned in structured form (with metadata and traceability) or as raw numeric values, depending on the raw setting.
+
+### Single Comparison
+
+These methods are used to compare two individual strings:
+
+- `test ( a: string, b: string, opt? ) : CmpStrResult | MetricResultSingle`  
+  Compares `a` and `b` and returns a structured result object containing the original or normalized source and target values along with the computed match score. If `raw` mode is enabled, the output includes additional detail from the underlying metric.
+
+- `compare ( a: string, b: string, opt? ) : number`  
+  Performs the same comparison as test, but returns only the numeric similarity score (this will be a value between `0` and `1`).
+
+### Batch and Pairwise Comparison
+
+These methods allow multiple comparisons at once, either across all combinations or pairwise:
+
+- `batchTest ( a: MetricInput, b: MetricInput, opt? ) : CmpStrResult[] | MetricResultBatch`  
+  Performs a full cross-comparison between every element in `a` and every element in `b`. Returns an array of result objects, one for each combination.
+
+- `batchSorted ( a: MetricInput, b: MetricInput, dir = 'desc', opt? ) : CmpStrResult[] | MetricResultBatch`  
+  Like `batchTest`, but the results are sorted by similarity score in descending or ascending order (`dir` can be `desc` or `asc`).
+
+- `pairs ( a: MetricInput, b: MetricInput, opt? ) : CmpStrResult[] | MetricResultBatch`  
+  Compares elements at the same index in `a` and `b`. Both inputs must be arrays of equal length. This is useful when comparing parallel datasets or synchronized inputs.
+
+- `match ( a: MetricInput, b: MetricInput, threshold: number, opt? ) : CmpStrResult[] | MetricResultBatch`  
+  Returns only those results where the similarity score is equal to or greater than the given `threshold`. Results are returned in descending order.
+
+- `closest ( a: MetricInput, b: MetricInput, n = 1, opt? ) : CmpStrResult[] | MetricResultBatch`  
+  Selects the `n` closest matches from the full batch result. Ties are resolved by score order.
+
+- `furthest ( a: MetricInput, b: MetricInput, n = 1, opt? ) : CmpStrResult[] | MetricResultBatch`  
+  Selects the `n` least similar matches (i.e. lowest scoring pairs) from the batch.
+
+### Matrix
+
+- `matrix ( input: string[], opt? ) : number[][]`  
+  Computes a similarity matrix for all combinations of elements in the input array. Each value represents the similarity score between a pair of strings. The result is a 2D matrix of shape `[n][n]`, where `n` is the number of inputs.
