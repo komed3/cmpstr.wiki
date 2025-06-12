@@ -166,3 +166,38 @@ These methods allow multiple comparisons at once, either across all combinations
 
 - `matrix ( input: string[], opt? ) : number[][]`  
   Computes a similarity matrix for all combinations of elements in the input array. Each value represents the similarity score between a pair of strings. The result is a 2D matrix of shape `[n][n]`, where `n` is the number of inputs.
+
+## Phonetic and Text Utilities
+
+In addition to its comparison capabilities, the CmpStr library provides specialized text utilities that support phonetic analysis and normalized string searches. These methods are helpful when building preprocessing pipelines, search features, or custom match logic beyond similarity scoring.
+
+- `phoneticIndex ( input: string, algo?: string, opt?: PhoneticOptions ) : string`  
+  Computes the [phonetic representation](./Phonetic-Algorithms) (or “index”) of the given input string using either a specified algorithm (such as Soundex, Metaphone, Cologne, etc.) or the default algorithm configured on the instance. Optional parameters allow further customization. This function is useful for grouping phonetically similar terms across languages or spelling variations.
+
+- `search ( needle: string, haystack: string[], flags?: NormalizeFlags, processors?: CmpStrProcessors ) : string[]`  
+  Performs a filtered and normalized substring search across the `haystack` array. Each entry is processed and normalized using the provided flags and processors. Returns all elements that match the normalized `needle`. This method is lightweight and does not compute similarity scores — ideal for fast, rule-based searches.
+
+## Static Utilities
+
+The CmpStr class also exposes a set of static utilities that provide advanced functionality, including [text inspection and diffing](./Diff-&-Text-Analysis), registry access, and cache management. These tools are decoupled from instance-level configuration and can be used independently across various parts of an application.
+
+- `CmpStr.analyze ( input: string ) : TextAnalyzer`  
+  Returns a `TextAnalyzer` instance that can provide structural information about the input string — such as token counts, character groups, numeric patterns, or potential normalization suggestions. Useful for diagnostics, reporting, or adaptive preprocessing.
+
+- `CmpStr.diff ( a: string, b: string, opt?: DiffOptions ) : DiffChecker`  
+  Returns a `DiffChecker` instance for creating unified text diffs between two strings. This tool allows for visual or programmatic inspection of changes, similarities, or transformation paths, and supports custom diff algorithms through options.
+
+- `CmpStr.filter`  
+  Static interface for global normalization [filter management](./Normalization-&-Filtering) (`add`, `remove`, `pause`, `resume`, `list`, `clear`). Filters can be used to dynamically extend or modify the normalization pipeline.
+
+- `CmpStr.metric`  
+  Static interface to the global [metric registry](./Similarity-Metrics). Provides the ability to register new metrics (`add`), remove existing ones (`remove`), check if a metric exists (`has`) and list all registered metric identifiers (`list`). This mechanism makes the system [extensible](./Extending-CmpStr) with custom similarity scoring algorithms.
+
+- `CmpStr.phonetic`  
+  Static access to [phonetic registry and mapping management](./Phonetic-Algorithms). You can register new phonetic algorithms, retrieve available options, or modify algorithm behavior globally.
+
+- `CmpStr.profiler`  
+  Provides static access to global profiling and benchmarking services. Useful for analyzing the performance of normalization, comparison, or processing steps across large datasets.
+
+- `CmpStr.clearCache`  
+  Clears internal caches used by the normalizer, metric system, and phonetic processor modules. This is useful for development, debugging, or dynamic updates in long-running processes.
