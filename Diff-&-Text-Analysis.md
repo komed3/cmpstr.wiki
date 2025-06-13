@@ -111,7 +111,7 @@ console.log( analyzer.getLIXScore() );            // 4.5
 console.log( analyzer.hasNumbers() );             // true
 ```
 
-_See results at [OneCompiler](https://onecompiler.com/nodejs/43mn2fhky)_
+_Try yourself at [OneCompiler](https://onecompiler.com/nodejs/43mn2fhky)_
 
 ## Diff Tool
 
@@ -166,6 +166,6 @@ Produce the following output:
      + This is the +[changed] text.
 ```
 
-_See results at [OneCompiler](https://onecompiler.com/nodejs/43mn2u7nk)_
+_Try yourself at [OneCompiler](https://onecompiler.com/nodejs/43mn2u7nk)_
 
 When calling `console.log( diff.getCLIDiff() )`, the same structure will be produced, but with colored highlights for insertions and deletions (visible in compatible terminals).
