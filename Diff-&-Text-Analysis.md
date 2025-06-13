@@ -108,3 +108,5 @@ console.log( analyzer.getReadabilityScore() );    // 98.8675 (Flesch)
 console.log( analyzer.getLIXScore() );            // 4.5
 console.log( analyzer.hasNumbers() );             // true
 ```
+
+See results at _[OneCompiler](https://onecompiler.com/nodejs/43mmzjjsz)_
