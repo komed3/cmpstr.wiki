@@ -42,6 +42,8 @@ const result = await Normalizer.normalizeAsync( [ 'Hallo', '  hELLo', 'hey ', ' 
 // result: [ 'hallo', 'hello', 'hey', 'hola' ]
 ```
 
+_Try yourself at [OneCompiler](https://onecompiler.com/nodejs/43mn3e8zh)_
+
 ## Filtering
 
 Filtering provides a flexible, extensible mechanism to further process or transform input strings before [comparison](./Comparison-Modes). Filters can be used to implement custom cleaning, tokenization, or domain-specific preprocessing logic.
@@ -69,6 +71,8 @@ CmpStr.filter.pause( 'input', 'digits2Asterix' );
 CmpStr.filter.resume( 'input', 'digits2Asterix' );
 CmpStr.filter.remove( 'input', 'digits2Asterix' );
 ```
+
+_Try yourself at [OneCompiler](https://onecompiler.com/nodejs/43mn3nfxk)_
 
 ### Listing Filters
 
