@@ -6,7 +6,7 @@ The change log serves as a historical reference, a guide for upgrades and helps 
 
 ### ✅ [`3.0.1`](https://github.com/komed3/cmpstr/releases/tag/v3.0.1) – Jun 14, 2025
 
-This patch fixes issues with CommonJS and cleans up `package.json` to remove duplicate entries for `main`, `types` and `module`.
+This patch fixes issues with CommonJS and cleans up `package.json` to remove duplicate entries for `main`, `types` and `module`. CmpStr now requires Node.js version 18 or later.
 
 Changes & Fixes
 
