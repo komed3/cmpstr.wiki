@@ -10,7 +10,7 @@ This patch fixes issues with CommonJS and cleans up `package.json` to remove dup
 
 Changes & Fixes
 
-- fix: remove duplicate package.json entry by [@lamualfa](https://github.com/lamualfa) in [#6](https://github.com/komed3/cmpstr/pull/6)
+- Remove duplicate package.json entry by [@lamualfa](https://github.com/lamualfa) in [#6](https://github.com/komed3/cmpstr/pull/6)
 - CmpStr now requires Node.js version 18 or later
 
 Full Changelog: [`v3.0.0...v3.0.1`](https://github.com/komed3/cmpstr/compare/v3.0.0...v3.0.1)
