@@ -4,7 +4,18 @@ The change log serves as a historical reference, a guide for upgrades and helps 
 
 ## vers. 3.0
 
-### ✅ [`3.0.0`](https://github.com/komed3/cmpstr/releases/tag/v3.0.0) – Jun 12, 2025
+### ✅ [`3.0.1`](https://github.com/komed3/cmpstr/releases/tag/v3.0.1) – Jun 14, 2025
+
+This patch fixes issues with CommonJS and cleans up `package.json` to remove duplicate entries for `main`, `types` and `module`.
+
+Changes & Fixes
+
+- fix: remove duplicate package.json entry by [@lamualfa](https://github.com/lamualfa) in [#6](https://github.com/komed3/cmpstr/pull/6)
+- CmpStr now requires Node.js version 18 or later
+
+Full Changelog: [`v3.0.0...v3.0.1`](https://github.com/komed3/cmpstr/compare/v3.0.0...v3.0.1)
+
+### ❌ [`3.0.0`](https://github.com/komed3/cmpstr/releases/tag/v3.0.0) – Jun 12, 2025
 
 **Version 3.0** marks a complete architectural overhaul of the CmpStr package and initiates its final and stable development phase. This release introduces a **fully rewritten, object-oriented codebase**, now developed entirely in **TypeScript**. The transition enables strict type safety across all components and significantly improves integration in modern development environments, particularly when used with type-aware IDEs.
 
