@@ -18,6 +18,10 @@ CmpStr is designed for modern development requirements and offers complete TypeS
 
 CmpStr provides flexible and precise string comparisons and can be integrated into a wide range of contexts – whether for searching, detecting duplicates, data cleansing or language-related processing.
 
+## CLI Tool
+
+Try out or use CmpStr on the terminal. Install the [CLI version](https://github.com/komed3/cmpstr-cli) and use many features of CmpStr directly on the console via the cmpstr command. Many options and parameters also make the command suitable for scripts and automatic processing.
+
 ## First Steps
 
 Integrating the library into your project is straightforward: [Install the npm package](./installation-&-setup), import CmpStr and use the provided functions. The package supports [browser environments](./Installation-&-Setup#browser) as well as [ESM](./Installation-&-Setup#typescript--esm) and [CommonJS](./Installation-&-Setup#commonjs) without relying on external dependencies.
