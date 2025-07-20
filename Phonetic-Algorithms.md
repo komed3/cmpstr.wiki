@@ -62,6 +62,14 @@ CmpStr includes the original BASIC-inspired `en90` mapping from its inventor Law
 
 _Wikipedia: [Metaphone](https://en.wikipedia.org/wiki/Metaphone)_
 
+### Caverphone (`caverphone`)
+
+The Caverphone, utilized in the fields of linguistics and computing, is a phonetic matching algorithm designed to match English names with their corresponding sounds. It was initially created to analyze a specialized dataset compiled between 1893 and 1938 in southern Dunedin, New Zealand. Originating from a concept akin to metaphone, it has since evolved to handle and process general English.
+
+CmpStr implements both versions 1.0 (`en1`) and 2.0 (`en2`) of the Caverphone algorithm.
+
+_Wikipedia: [Caverphone](https://en.wikipedia.org/wiki/Caverphone)_
+
 ## Using Phonetic Algorithms in CmpStr
 
 To enable phonetic preprocessing, set the `phonetic` processor in the options:
@@ -81,7 +89,7 @@ const code = cmp.phoneticIndex( 'Schmidt', 'cologne' ); // e.g., "862"
 To list available phonetic algorithms and mappings:
 
 ```ts
-CmpStr.phonetic.list(); // [ 'soundex', 'cologne', 'metaphone' ]
+CmpStr.phonetic.list(); // [ 'soundex', 'cologne', 'metaphone', 'caverphone' ]
 CmpStr.phonetic.map.list( 'soundex' ); // [ 'en', 'de' ]
 ```
 
