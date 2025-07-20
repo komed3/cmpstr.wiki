@@ -4,7 +4,23 @@ The change log serves as a historical reference, a guide for upgrades and helps 
 
 ## vers. 3.0
 
-### ✅ [`3.0.1`](https://github.com/komed3/cmpstr/releases/tag/v3.0.1) – Jun 14, 2025
+### ✅ [`3.0.2`](https://github.com/komed3/cmpstr/releases/tag/v3.0.2) – Jul 20, 2025
+
+This update is expected to make CJS/EMS and TypeScript type declarations more stable for development environment. In addition to minor fixes and updated dependencies, version 3.0.2 implements Caverphone as an additional phonetic algorithm. To improve phonetic handling, mappings receive additional instructions and patterns (using regular syntax), as well as improved, hierarchical loading of options.
+
+**Changes & Fixes**
+
+- Hierarchical loading of phonetic options improved
+- Phonetic mappings can now define additional options
+- Introduce patterns to phonetic mapping
+- Caverphone phonetic algorithm added
+- `dist/ems` file extention fixed
+- `package.json` fixed for module/type usage
+- Minor fixes and dependency updates
+
+Full Changelog: [`v3.0.1...v3.0.2`](https://github.com/komed3/cmpstr/compare/v3.0.1...v3.0.2)
+
+### ❌ [`3.0.1`](https://github.com/komed3/cmpstr/releases/tag/v3.0.1) – Jun 14, 2025
 
 This patch fixes issues with CommonJS and cleans up `package.json` to remove duplicate entries for `main`, `types` and `module`. CmpStr now requires Node.js version 18 or later.
 
@@ -55,7 +71,7 @@ Full Changelog: [`v2.0.3...v3.0.0`](https://github.com/komed3/cmpstr/compare/v2.
 
 ## vers. 2.0
 
-### ⚠️ [`2.0.3`](https://github.com/komed3/cmpstr/releases/tag/v2.0.3) – Apr 9, 2025
+### ❌ [`2.0.3`](https://github.com/komed3/cmpstr/releases/tag/v2.0.3) – Apr 9, 2025
 
 This minor release fixes issues related to the TypeScript declaration and reworks the listFilter method.
 
