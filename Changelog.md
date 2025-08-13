@@ -4,7 +4,18 @@ The change log serves as a historical reference, a guide for upgrades and helps 
 
 ## vers. 3.0
 
-### ✅ [`3.0.2`](https://github.com/komed3/cmpstr/releases/tag/v3.0.2) – Jul 20, 2025
+### ✅ [`3.0.3`](https://github.com/komed3/cmpstr/releases/tag/v3.0.3) – Aug 13, 2025
+
+This minor release introduces a new **fail-safe mode** for handling **empty inputs**. To utilize this feature, set `safeEmpty: true`, which will return `[]` in cases where one or both inputs might be empty. When `safeEmpty` is enabled, empty input arrays or strings will yield an empty array rather than generating an error. The default behavior remains unchanged.
+
+**Changes & Fixes**
+
+- Fail safe mode for empty inputs added
+- Minor fixes and dependency updates
+
+Full Changelog: [`v3.0.2...v3.0.3`](https://github.com/komed3/cmpstr/compare/v3.0.2...v3.0.3)
+
+### ❌ [`3.0.2`](https://github.com/komed3/cmpstr/releases/tag/v3.0.2) – Jul 20, 2025
 
 This update is expected to make CJS/EMS and TypeScript type declarations more stable for development environment. In addition to minor fixes and updated dependencies, version 3.0.2 implements Caverphone as an additional phonetic algorithm. To improve phonetic handling, mappings receive additional instructions and patterns (using regular syntax), as well as improved, hierarchical loading of options.
 
