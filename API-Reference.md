@@ -77,6 +77,7 @@ Some of the most relevant configuration keys include:
 - `raw` If true, returns detailed result structures, including the metrics raw data.
 - `removeZero` If enabled, filters out results with a similarity score of zero from batch operations.
 - `output` Controls whether the comparison results reflect the original input (`orig`) or the normalized form (`prep`).
+- `safeEmpty` If enabled, empty input arrays or strings will return an empty array instead of throwing an error.
 
 By understanding and managing these options, CmpStr can be tailored to a wide variety of matching and comparison tasks with minimal setup.
 
