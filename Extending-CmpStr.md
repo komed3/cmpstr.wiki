@@ -1,1 +1,1 @@
-_WORK IN PROGRESS_
+This page describes how to extend the **CmpStr** project with custom [metrics](./Similarity-Metrics), [phonetic algorithms](./Phonetic-Algorithms) and corresponding mappings. The architecture is designed for extensibility: new components can be registered at runtime via the central registries, and the base classes provide clear extension points for custom logic.
