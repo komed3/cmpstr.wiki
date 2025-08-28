@@ -73,7 +73,7 @@ Use the ESM bundle for modern browsers that support ES modules:
 
 ## Load from CDN (jsDelivr)
 
-You can also load CmpStr directly from a CDN without installing it locally. This is ideal for quick testing or embedding in client-side projects.
+You can also load CmpStr directly from a [CDN](https://www.jsdelivr.com/package/npm/cmpstr) without installing it locally. This is ideal for quick testing or embedding in client-side projects.
 
 ### UMD via jsDelivr
 
