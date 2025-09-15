@@ -4,7 +4,20 @@ The change log serves as a historical reference, a guide for upgrades and helps 
 
 ## vers. 3.0
 
-### ✅ [`3.0.3`](https://github.com/komed3/cmpstr/releases/tag/v3.0.3) – Aug 13, 2025
+### ✅ [`3.0.4`](https://github.com/komed3/cmpstr/releases/tag/v3.0.4) – Sep 15, 2025
+
+The patch provides access to essential classes, methods, and utilities using the specific `cmpstr/root` entry point. This allows third-party developers to effortlessly enhance CmpStr with supplementary metrics and phonetics while ensuring type consistency. Additionally, the deprecated module resolution `node` has been updated to `node16`, exports and rollup definitions have been improved, and the package size has been considerably minimized through optimized and cleaned-up builds.
+
+**Changes & Fixes**
+
+- Developer entry point for accessing classes, methods and utilities added
+- Cleaned up builds with smaller package size
+- Deprecated module resolution `node` replaced with `node16`
+- Export order and minor rollup fixes
+
+Full Changelog: [`v3.0.3...v3.0.4`](https://github.com/komed3/cmpstr/compare/v3.0.3...v3.0.4)
+
+### ❌ [`3.0.3`](https://github.com/komed3/cmpstr/releases/tag/v3.0.3) – Aug 13, 2025
 
 This minor release introduces a new **fail-safe mode** for handling **empty inputs**. To utilize this feature, set `safeEmpty: true`, which will return `[]` in cases where one or both inputs might be empty. When `safeEmpty` is enabled, empty input arrays or strings will yield an empty array rather than generating an error. The default behavior remains unchanged.
 
