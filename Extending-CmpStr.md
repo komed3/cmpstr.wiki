@@ -41,7 +41,67 @@ This will give you access to the following utilities:
 
 ## Adding Custom Metrics
 
-_WORK IN PROGRESS_
+To add a new metric extending **CmpStr**, follow these steps:
+
+### 1. Subclass the `Metric` base class
+
+Create a new class that extends the abstract `Metric` class. You must implement at least the `compute()` method, which receives two strings and their lengths, and returns the `MetricCompute<R>` object with a normalized similarity score (`res` between `0` and `1`).
+
+```ts
+import {
+  type MetricInput, type MetricOptions, type MetricCompute,
+  Metric, MetricRegistry
+} from 'cmpstr/root';
+
+class MyMetric extends Metric {
+
+  constructor (
+    a: MetricInput, b: MetricInput,
+    opt: MetricOptions = {}
+  ) {
+
+    super( 'myMetric', a, b, opt, true );
+
+  }
+
+  protected override compute (
+    a: string, b: string,
+    m: number, n: number,
+    maxLen: number
+  ) : MetricCompute<R> {
+
+    // Example implementation
+    return { res: a === b ? 1 : 0 };
+
+  }
+
+}
+```
+
+You may also override protected methods such as `preCompute()` for trivial cases, or add your own helpers.
+
+### 2. Register your metric
+
+Register your metric with a unique name using the registry:
+
+```ts
+MetricRegistry.add( 'myMetric', MyMetric );
+```
+
+You can now use `myMetric` as the metric name in all **CmpStr** API calls, e.g.:
+
+```ts
+import { CmpStr } from 'cmpstr';
+
+const cmp = CmpStr.create( { metric: 'myMetric' } );
+const result = cmp.test( 'foo', 'bar' );
+```
+
+### 3. Advanced features
+
+- Override `preCompute()` to handle trivial or shortcut cases (e.g., identical strings).
+- Use options via the `constructor` if your metric supports configuration. Set `symmetric` (the fifth parameter of the `super()` call) to `true` if your metric is symmetric, meaning `metric(a, b) === metric(b, a)`.
+- See the built-in metrics (e.g., Levenshtein, Dice, Cosine) for more advanced patterns.
 
 ## Adding Custom Phonetic Algorithms
 
