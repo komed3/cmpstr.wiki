@@ -128,6 +128,44 @@ class MyPhonetic extends Phonetic {
 }
 ```
 
+### 2. Configure phonetic algorithm
+
+The main work of phonetic algorithms is done via character mappings, which you will need to define and register separately (see next section). You can also override methods like `encode()` or `adjustCode()` if your algorithm requires special handling before or after applying the mappings.
+
+**Key methods you may override:**
+
+If your algorithm requires special handling, you can override these methods:
+
+- `encode ( word: string ) : string`  
+  Main method to encode a string into its phonetic representation.
+- `adjustCode ( code: string, chars: string[] ) : string`  
+  Optional method to adjust the final phonetic code (e.g., truncation, padding).
+- `mapChar ( char: string, i: number, chars: string[], charLen: number, lastCode: string | null, map: Record<string, string> ) : string | undefined`  
+  Method to map individual characters using the provided mapping.
+
+### 3. Register your phonetic algorithm
+
+Register your phonetic algorithm with a unique name:
+
+```ts
+PhoneticRegistry.add( 'myPhonetic', MyPhonetic );
+```
+
+Now you can use `myPhonetic` as the phonetic algorithm name in **CmpStr** API calls:
+
+```ts
+import { CmpStr } from 'cmpstr';
+
+const cmp = CmpStr.create( {
+  metric: 'dice',
+  processors: {
+    phonetic: { algo: 'myPhonetic' }
+  }
+} );
+
+const result = cmp.test( 'foo', 'bar' );
+```
+
 ## Adding Custom Phonetic Mappings
 
 _WORK IN PROGRESS_
