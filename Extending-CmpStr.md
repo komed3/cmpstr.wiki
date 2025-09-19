@@ -34,7 +34,7 @@ This will give you access to the following utilities:
 ### Additional utilities and components
 
 - **DeepMerge**: Methods for deep merging objects.
-- **Filter**: Filter class used before comparing strings.
+- **Filter**: Class used for adding filters.
 - **HashTable**: Hash table implementation to optimize lookups.
 - **Pool**: Object pool implementation to optimize memory usage.
 - **Profiler**: Simple profiler for measuring execution time of code blocks.
@@ -105,7 +105,28 @@ const result = cmp.test( 'foo', 'bar' );
 
 ## Adding Custom Phonetic Algorithms
 
-_WORK IN PROGRESS_
+To implement a new phonetic algorithm, follow these steps:
+
+### 1. Subclass the `Phonetic` base class
+
+Create a new class that extends `Phonetic`. You won't need to implement any methods unless you want to customize the behavior. At a minimum, set up the `constructor` to call the parent with your algorithm name and options.
+
+```ts
+import {
+  type PhoneticOptions,
+  Phonetic, PhoneticRegistry, PhoneticMappingRegistry
+} from 'cmpstr/root';
+
+class MyPhonetic extends Phonetic {
+
+  constructor ( opt: PhoneticOptions = {} ) {
+
+    super( 'myPhonetic', opt );
+
+  }
+
+}
+```
 
 ## Adding Custom Phonetic Mappings
 
