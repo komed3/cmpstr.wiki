@@ -107,3 +107,12 @@ If the issue persists, open an [issue on GitHub](https://github.com/komed3/cmpst
 ### Where can I find the changelog and license?
 
 See the [Changelog](./Changelog) and [License & Credits](./License-&-Credits) pages.
+
+## Still Need Help?
+
+If your question is not answered here, please:
+
+- Review the [API Reference](./API-Reference) and documentation pages.
+- Search or open an [issue on GitHub](https://github.com/komed3/cmpstr/issues).
+
+**CmpStr is actively maintained and community feedback is welcome!**
