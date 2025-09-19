@@ -109,7 +109,7 @@ To implement a new phonetic algorithm, follow these steps:
 
 ### 1. Subclass the `Phonetic` base class
 
-Create a new class that extends `Phonetic`. You won't need to implement any methods unless you want to customize the behavior. At a minimum, set up the `constructor` to call the parent with your algorithm name and options.
+Create a new class that extends `Phonetic`. You won't need to implement any methods unless you want to customize the behavior. At a minimum, set up the `constructor` to call the parent with your algorithm name and options. Override the `default` static property to set default options for your algorithm, e.g., default mapping, delimiter, length, padding, and deduplication.
 
 ```ts
 import {
@@ -118,6 +118,10 @@ import {
 } from 'cmpstr/root';
 
 class MyPhonetic extends Phonetic {
+
+  protected static override default: PhoneticOptions = {
+    map: 'en', delimiter: ' ', length: 4, pad: '0', dedupe: true
+  };
 
   constructor ( opt: PhoneticOptions = {} ) {
 
