@@ -172,4 +172,81 @@ const result = cmp.test( 'foo', 'bar' );
 
 ## Adding Custom Phonetic Mappings
 
-_WORK IN PROGRESS_
+Phonetic mappings are essential for language support and algorithm variants.
+Mappings define how characters are converted to codes, which regex patterns are applied, and may include context-sensitive rules and mapping-specific options.
+
+### 1. Import the mapping registry
+
+```ts
+import { PhoneticMappingRegistry } from 'cmpstr/root';
+```
+
+### 2. Define and register a mapping
+
+A mapping can include:
+
+- **map** — Object mapping characters to codes.
+- **patterns** — Array of `{ pattern: RegExp, replace: string, all?: boolean }` for regex-based replacements.
+- **ruleset** — Array of context-sensitive rules (see below).
+- **ignore** — Array of characters to skip.
+- **options** — Mapping-specific options (e.g., `length`, `pad`, `dedupe`).
+
+**Example:**
+
+```ts
+PhoneticMappingRegistry.add( 'myPhonetic', 'en', {
+  map: { a: '1', b: '2', c: '3' },
+  patterns: [
+    { pattern: /ph/g, replace: 'f' },
+    { pattern: /gh/g, replace: 'g' }
+  ],
+  ruleset: [
+    // 'c' before 'e', 'i', 'y' → 'S'
+    { char: 'c', next: [ 'e', 'i', 'y' ], code: 'S' },
+    // 'g' after 'n' → removed
+    { char: 'g', prev: [ 'n' ], code: '' }
+  ],
+  ignore: [ 'h', 'w' ],
+  options: { length: 6, pad: '0', dedupe: true }
+} );
+```
+
+**Pattern and rule system:**
+
+- Patterns are applied before character mapping, allowing for global or context-based replacements.
+- Ruleset enables context-sensitive mapping (e.g., `c` before `e` becomes `S`).
+- Options in the mapping are merged with algorithm and user options (see `Phonetic` base class for details).
+
+### 3. Using your mapping
+
+Specify the mapping ID in your phonetic options:
+
+```ts
+const cmp = CmpStr.create().setProcessors( {
+  phonetic: { algo: 'myPhonetic', opt: { map: 'en' } }
+} );
+```
+
+### 4. Extending existing algorithms
+
+You can add new mappings (e.g., for a new language) to any built-in or custom algorithm:
+
+```ts
+PhoneticMappingRegistry.add( 'soundex', 'fr', {
+  map: { a: '0', b: '1', ... }, // ...patterns, ruleset, options
+} );
+```
+
+### Advanced: Rule Syntax
+
+Rules in the ruleset array can match based on:
+
+- `char` — The character to match.
+- `prev`, `next` — Required previous/next character(s).
+- `prevNot`, `nextNot` — Excluded previous/next character(s).
+- `position` — `start`, `middle`, `end`.
+- `leading`, `trailing` — Multi-character context at start/end.
+- `match` — Array of characters for n-gram matching.
+- `code` — The code to use if the rule matches.
+
+The arguments `char` and `code` are mandatory; others are optional. A rule matches if all specified conditions are met. See the Phonetic base class and built-in mappings for more examples.
