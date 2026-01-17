@@ -4,6 +4,30 @@ The change log serves as a historical reference, a guide for upgrades and helps 
 
 ## vers. 3.0
 
+### ✅ [`3.1.0`](https://github.com/komed3/cmpstr/releases/tag/v3.1.0) – Jan 17, 2026
+
+**Version 3.1** marks the **first big update for CmpStr** since its major code overhaul. In addition to several bug fixes and minor adjustments, the most notable new feature adds **support for structured data** while performing similarity search.
+
+The **API has been expanded** with corresponding methods, both synchronously and asynchronously, now offering simplified handling of passed array objects.
+
+**Please note:** This feature is new and hasn't been tested yet.
+
+**What’s New**
+
+- Dealing with structured data ([#82](https://github.com/komed3/cmpstr/pull/82))
+
+**Changes & Fixes**
+
+- Return types for API methods now default to `any` for easier handling
+- Added new Pool type `string[]`
+- TypeScript types revised and adapted
+- Root export for browser bundles (includes all important classes)
+- Dev dependencies updated to their latest versions
+- Workflow files updated, Node.js version set to 24.x.
+- Use OIDC for secure publishing
+
+Full Changelog: [`v3.0.4...v3.1.0`](https://github.com/komed3/cmpstr/compare/v3.0.4...v3.1.0)
+
 ### ✅ [`3.0.4`](https://github.com/komed3/cmpstr/releases/tag/v3.0.4) – Sep 15, 2025
 
 The patch provides access to essential classes, methods, and utilities using the specific `cmpstr/root` entry point. This allows third-party developers to effortlessly enhance CmpStr with supplementary metrics and phonetics while ensuring type consistency. Additionally, the deprecated module resolution `node` has been updated to `node16`, exports and rollup definitions have been improved, and the package size has been considerably minimized through optimized and cleaned-up builds.
