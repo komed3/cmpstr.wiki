@@ -12,6 +12,7 @@
 [Phonetic Algorithms](./Phonetic-Algorithms)  
 [Normalization & Filtering](./Normalization-&-Filtering)  
 [Comparison Modes](./Comparison-Modes)  
+[Structured Data](./Structured-Data)  
 [Asynchronous API](./Asynchronous-API)  
 [Diff & Text Analysis](./Diff-&-Text-Analysis)  
 [Extending CmpStr](./Extending-CmpStr)
