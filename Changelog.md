@@ -28,7 +28,7 @@ The **API has been expanded** with corresponding methods, both synchronously and
 
 Full Changelog: [`v3.0.4...v3.1.0`](https://github.com/komed3/cmpstr/compare/v3.0.4...v3.1.0)
 
-### ✅ [`3.0.4`](https://github.com/komed3/cmpstr/releases/tag/v3.0.4) – Sep 15, 2025
+### ⚠️ [`3.0.4`](https://github.com/komed3/cmpstr/releases/tag/v3.0.4) – Sep 15, 2025
 
 The patch provides access to essential classes, methods, and utilities using the specific `cmpstr/root` entry point. This allows third-party developers to effortlessly enhance CmpStr with supplementary metrics and phonetics while ensuring type consistency. Additionally, the deprecated module resolution `node` has been updated to `node16`, exports and rollup definitions have been improved, and the package size has been considerably minimized through optimized and cleaned-up builds.
 
