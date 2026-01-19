@@ -4,7 +4,25 @@ The change log serves as a historical reference, a guide for upgrades and helps 
 
 ## vers. 3.0
 
-### ✅ [`3.1.0`](https://github.com/komed3/cmpstr/releases/tag/v3.1.0) – Jan 17, 2026
+### ✅ [`3.1.1`](https://github.com/komed3/cmpstr/releases/tag/v3.1.1) – Jan 19, 2026
+
+This patch addresses handling of duplicate key values within structured data, e.g.:
+
+```json
+[ { "id": 631, "name": "John" }, { "id": 2141, "name": "Peter" }, { "id": 3419, "name": "John" } ]
+```
+
+Now they're mapped internally and put together just like the original after processing.
+
+**Changes & Fixes**
+
+- Handling duplicate values within structured data
+- Using [package-verify](https://npmjs.com/package-verify) to check valid tarball contents
+- Minor performance tweaks in `Hasher` and `Pool`
+
+Full Changelog: [`v3.1.0...v3.1.1`](https://github.com/komed3/cmpstr/compare/v3.1.0...v3.1.1)
+
+### ❌ [`3.1.0`](https://github.com/komed3/cmpstr/releases/tag/v3.1.0) – Jan 17, 2026
 
 **Version 3.1** marks the **first big update for CmpStr** since its major code overhaul. In addition to several bug fixes and minor adjustments, the most notable new feature adds **support for structured data** while performing similarity search.
 
