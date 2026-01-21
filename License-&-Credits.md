@@ -1,6 +1,6 @@
 **CmpStr is licensed under the MIT License.**
 
-Copyright © 2023-2025 Paul Köhler (komed3)
+Copyright © 2023-2026 Paul Köhler (komed3)
 
 ## License Agreement
 
