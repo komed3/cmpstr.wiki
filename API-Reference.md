@@ -1,14 +1,14 @@
-This page provides a structured overview of the `CmpStr` class and its available methods. Each method is documented with its expected parameters, return values, and typical usage. All methods are accessible via an instance of `CmpStr`, which is created using the static `CmpStr.create()` factory method.
+This page provides a structured reference for the `CmpStr` class and its public API. Each method is documented with its purpose, expected parameters, return values, and typical usage patterns. All instance methods are accessed through a `CmpStr` instance, which is created using the static `CmpStr.create()` factory method.
 
-The API is designed to be consistent and type-safe, supporting both synchronous and [asynchronous operations](./Asynchronous-API).
+The API is designed to be consistent, predictable, and fully type-safe. Both synchronous and [asynchronous variants](./Asynchronous-API) follow the same conceptual model and naming conventions.
 
-Use this reference as a guide when integrating or [extending CmpStr](./Extending-CmpStr) in your own projects.
+Use this reference when integrating CmpStr into your application or when [extending the library](./Extending-CmpStr) with custom functionality.
 
 ## Instantiation and Options
 
 ### Creating an Instance
 
-A new `CmpStr` instance is created using the static `create()` method. This method accepts an optional configuration object or serialized object string that sets the initial behavior of all comparison and matching operations.
+A new `CmpStr` instance is created using the static `create()` method. This method accepts an optional configuration object or a serialized configuration string, which defines the initial behavior of all comparison and matching operations.
 
 ```ts
 import { CmpStr } from 'cmpstr';
@@ -20,72 +20,70 @@ const cmp = CmpStr.create( {
 } );
 ```
 
-If no configuration is passed, default values are used. The instance can be modified later through various configuration methods.
+If no configuration is provided, default values are applied. The instance configuration can be modified at any time using the available configuration methods.
 
 ### Working with Options
 
-All configuration in CmpStr is managed through a options object. These options define the behavior of core methods like `test()`, `match()`, `compare()` and others. They serve as a persistent base configuration for the instance.
+All configuration in CmpStr is managed through a single options object. These options define the default behavior of core methods such as `.test()`, `.match()`, `.compare()`, and related batch operations.
 
-Every core method can additionally accept a per-call options object. These values override the instance’s default configuration only for that specific operation, without altering the global state.
+In addition to the instance-level configuration, most methods accept an optional per-call options object. These values temporarily override the instance configuration for that specific invocation without modifying the global state.
 
 ```ts
 cmp.test( 'apple', 'Apfel' ); // uses global options
 cmp.test( 'apple', 'Apfel', { flags: 'i' } ); // overrides flags locally for this call
 ```
 
-Internally, options are deeply merged and accessed using dot-notation paths, making it flexible to update nested structures.
+Internally, options are deeply merged and accessed via dot-separated paths, allowing flexible and targeted updates of nested configuration fields.
 
 ### Managing the Configuration
 
 - `setOptions ( options: CmpStrOptions ) : this`  
-  Replaces the entire configuration object with a new one.
+  Replaces the entire configuration object.
 
 - `mergeOptions ( options: CmpStrOptions ) : this`  
-  Merges new values into the existing configuration. This is the recommended method for partial updates.
+  Merges the provided values into the existing configuration. This is the recommended method for partial updates.
 
 - `setOption ( path: string, value: any ) : this`  
-  Updates a single option using a dot-separated path (e.g., `processors.phonetic`).
+  Updates a single configuration value using a dot-separated path (for example, `processors.phonetic`).
 
 - `setSerializedOptions ( json: string ) : this`  
-  Loads a JSON string as a new configuration.
+  Loads a JSON string and applies it as the new configuration.
 
 - `rmvOption ( path: string ) : this`  
   Removes a specific option from the configuration.
 
 - `getOptions () : CmpStrOptions`  
-  Returns the full current options object.
+  Returns the complete current configuration object.
 
 - `getOption ( path: string ) : any`  
-  Retrieves the value at a specific path.
+  Retrieves the value at the specified configuration path.
 
 - `getSerializedOptions () : string`  
-  Returns the current configuration as a JSON string.
+  Returns the current configuration as a serialized JSON string.
 
 - `reset () : this`  
-  Clears the entire configuration and resets the instance to its default state.
+  Resets the instance to its default configuration.
 
 - `clone () : CmpStr`  
-  Creates a shallow copy of the current instance, including its configuration.
+  Creates a shallow copy of the instance, including its current configuration.
 
 ### Common Configuration Fields
 
-Some of the most relevant configuration keys include:
+Some of the most commonly used configuration keys include:
 
-- `metric` Specifies the [similarity algorithm](./Similarity-Metrics) (e.g., `levenshtein`, `jaroWinkler`, `dice`).
+- `metric` Specifies the [similarity algorithm](./Similarity-Metrics) to use (e.g., `levenshtein`, `jaroWinkler`, `dice`).
 - `flags` A string controlling [normalization behavior](./Normalization-&-Filtering) (e.g., `i` for case-insensitive, `d` to remove numbers).
-- `processors` An object to define additional preprocessing, such as [phonetic mappings](./Phonetic-Algorithms).
-- `raw` If true, returns detailed result structures, including the metrics raw data.
-- `removeZero` If enabled, filters out results with a similarity score of zero from batch operations.
-- `output` Controls whether the comparison results reflect the original input (`orig`) or the normalized form (`prep`).
-- `safeEmpty` If enabled, empty input arrays or strings will return an empty array instead of throwing an error.
+- `processors` Defines additional preprocessing steps, including [phonetic mappings](./Phonetic-Algorithms).
+- `raw` If enabled, methods return detailed result structures including raw metric data.
+- `removeZero` If enabled, batch operations filter out results with a similarity score of `0`.
+- `output` Controls whether result values reflect the original input (`orig`) or the normalized representation (`prep`).
+- `safeEmpty` If enabled, empty input values return empty results instead of throwing errors.
 
-By understanding and managing these options, CmpStr can be tailored to a wide variety of matching and comparison tasks with minimal setup.
+By combining these options, CmpStr can be adapted to a wide range of matching and comparison scenarios with minimal configuration overhead.
 
 ## Metric and Preprocessing Configuration
 
-In order to maintain fine-grained control over the behaviour of CmpStr instances, special methods can be used to set or reset central options such as similarity metrics, normalization and preprocessing.
-
-Like the general configuration methods, all methods in this area can be chained, i.e. they return the instance (`this`) and can be combined in a single expression sequence. This makes setup or specific changes during use particularly easy:
+For fine-grained control over similarity metrics, normalization, and preprocessing behavior, CmpStr exposes dedicated configuration methods. All methods in this group are chainable and return the instance (`this`), allowing compact and readable setup sequences.
 
 ```ts
 const cmp = CmpStr.create()
@@ -95,51 +93,49 @@ const cmp = CmpStr.create()
   .setRaw( true );
 ```
 
-In this example, a new instance will be created using the Levenshtein distance ignoring upper/lower case, applying phonetic preprocessing based on Soundex and returning complete raw data for comparison.
+In this example, comparisons are performed using the Levenshtein distance, case-insensitive normalization, Soundex-based phonetic preprocessing, and detailed raw output.
 
-The following methods are available:
+Available methods include:
 
 - `setMetric ( name: string ) : this`  
-  Specifies the similarity metric to be used. The value passed must correspond to the name of a supported metric, e.g. ‘jaccard’, ‘jaroWinkler’, ‘dice’, ‘levenshtein’, etc.
+  Sets the similarity metric. The name must correspond to a registered metric identifier.
 
 - `setFlags ( flags: NormalizeFlags ) : this`  
-  Defines normalization flags, e.g. `i` for case insensitivity or `d` for removing numeric characters. Several flags can be passed in combination.
+  Defines normalization flags. Multiple flags can be combined.
 
 - `rmvFlags () : this`  
-  Removes set flags from the configuration.
+  Removes all normalization flags.
 
 - `setProcessors ( processors: CmpStrProcessors ) : this`  
-  Defines preprocessing options such as phonetic algorithms (`soundex`, `metaphone` etc.). These are automatically applied to both inputs for each comparison.
+  Configures preprocessing steps such as phonetic algorithms.
 
 - `rmvProcessors () : this`  
-  Removes all set preprocessing options from the instance configuration.
+  Removes all configured preprocessors.
 
 - `setRaw ( enable: boolean ) : this`  
-  If activated, CmpStr methods return structured raw data (including the raw data from the used metric). This can be helpful for further analyses.
+  If activated, CmpStr methods return structured raw data (including the raw data from the used metric).
 
-Due to the distinct separation and targeted setting of these parameters, CmpStr instances can be adapted very precisely to specific requirements without having to pass a complete option object each time. The chainability also facilitates a compact and easy-to-read configuration.
+This targeted configuration model allows precise control without requiring a full options object for each operation.
 
 ## Core Comparison Methods
 
-The `CmpStr` class provides a variety of [comparison methods](./Comparison-Modes) designed to handle both simple string comparisons and more complex batch operations. All methods are built on a consistent interface and support instance-level configuration, which can be temporarily overridden using method-level options.
+The `CmpStr` class provides multiple [comparison modes](./Comparison-Modes) ranging from single comparisons to batch and matrix-based operations. All methods follow a consistent interface and respect the current instance configuration, which can be overridden per call.
 
-Each method accepts at least the following parameters:
+Each comparison method accepts the following parameters:
 
-- `a` The source input — either a single string or an array of strings.
-- `b` The target input — also a string or array of strings.
-- `opt` (optional) A configuration object that temporarily overrides instance-level options for this specific call.
-
-Internally, all methods apply normalization, preprocessing, and scoring according to the current configuration. The results can either be returned in structured form (with metadata and traceability) or as raw numeric values, depending on the raw setting.
+- `a` Source input — a string or an array of strings.
+- `b` Target input — a string or an array of strings.
+- `opt` (optional) A configuration object overriding instance options for this call.
 
 ### Single Comparison
 
 These methods are used to compare two individual strings:
 
 - `test ( a: string, b: string, opt? ) : CmpStrResult | MetricResultSingle`  
-  Compares `a` and `b` and returns a structured result object containing the original or normalized source and target values along with the computed match score. If `raw` mode is enabled, the output includes additional detail from the underlying metric.
+  Compares two strings and returns a structured result containing the source, target, and similarity score. When `raw` mode is enabled, additional metric-specific data is included.
 
 - `compare ( a: string, b: string, opt? ) : number`  
-  Performs the same comparison as test, but returns only the numeric similarity score (this will be a value between `0` and `1`).
+  Performs the same comparison as test but returns only the normalized similarity score (`0..1`).
 
 ### Batch and Pairwise Comparison
 
@@ -152,16 +148,16 @@ These methods allow multiple comparisons at once, either across all combinations
   Like `batchTest`, but the results are sorted by similarity score in descending or ascending order (`dir` can be `desc` or `asc`).
 
 - `pairs ( a: MetricInput, b: MetricInput, opt? ) : CmpStrResult[] | MetricResultBatch`  
-  Compares elements at the same index in `a` and `b`. Both inputs must be arrays of equal length. This is useful when comparing parallel datasets or synchronized inputs.
+  Compares elements at matching indices in both input arrays. Both inputs must be arrays of equal length.
 
 - `match ( a: MetricInput, b: MetricInput, threshold: number, opt? ) : CmpStrResult[] | MetricResultBatch`  
-  Returns only those results where the similarity score is equal to or greater than the given `threshold`. Results are returned in descending order.
+  Returns only results with a similarity score greater than or equal to `threshold`. Results are returned in descending order.
 
 - `closest ( a: MetricInput, b: MetricInput, n = 1, opt? ) : CmpStrResult[] | MetricResultBatch`  
-  Selects the `n` closest matches from the full batch result. Ties are resolved by score order.
+  Returns the `n` most similar pairs.
 
 - `furthest ( a: MetricInput, b: MetricInput, n = 1, opt? ) : CmpStrResult[] | MetricResultBatch`  
-  Selects the `n` least similar matches (i.e. lowest scoring pairs) from the batch.
+  Returns the `n` least similar pairs.
 
 ### Matrix
 
