@@ -163,3 +163,13 @@ If `objectsOnly` is enabled:
 - All comparison metadata is omitted
 
 This is useful for minimal lookup scenarios where only matching objects matter.
+
+## Design Notes
+
+- Structured data support is fully generic and type-safe
+- No assumptions are made about object shape or semantics
+- Memory allocations are minimized using pooled arrays
+- Comparison logic remains entirely within the core CmpStr engine
+- Structured processing adds zero overhead when not used
+
+For usage examples and function signatures, refer to the [API Reference](./API-Reference).
