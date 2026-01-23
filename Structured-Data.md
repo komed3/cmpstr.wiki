@@ -125,3 +125,41 @@ Sorting behavior is controlled via `StructuredDataOptions.sort`.
 Filtering of zero-matches is controlled via `StructuredDataOptions.removeZero`.
 
 Both operations are applied **before** objects are reattached.
+
+## Result Reconstruction
+
+The final step rebuilds results by mapping comparison outputs back to their original objects.
+
+Mapping Strategy:
+
+- A lookup table maps extracted string values to their original object indices
+- Duplicate values are handled deterministically using occurrence tracking
+- If a string cannot be mapped, the original comparison index is used as fallback
+
+This ensures stable and predictable object mapping even when:
+
+- Results are sorted
+- Results are filtered
+- Only subsets (e.g. closest/furthest) are returned
+
+## Output Formats
+
+Structured data processing supports two output modes:
+
+### Full Result Mode (default)
+
+Each result includes:
+
+- The original object
+- The key used for comparison
+- The comparison result (`source`, `target`, `match`)
+- Optional raw metric data
+
+### Objects-Only Mode
+
+If `objectsOnly` is enabled:
+
+- Only the matched original objects are returned
+- All comparison metadata is omitted
+
+This is useful for minimal lookup scenarios where only matching objects matter.
