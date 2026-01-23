@@ -96,6 +96,20 @@ Used by:
 
 This corresponds to **[pairwise comparison mode](./Comparison-Modes#pairwise-mode)** and requires both arrays to be of equal length.
 
+### Example
+
+```ts
+import { CmpStr } from 'cmpstr';
+
+const cmp = CmpStr.create( { metric: 'levenshtein' } );
+const res = cmp.structuredLookup( 'Mayer', [
+  { id: '1', name: 'Meyer' }, { id: '2', name: 'Miller' },
+  { id: '3', name: 'Müller' }, { id: '4', name: 'Meier' }
+], 'name' );
+```
+
+_Try yourself at [OneCompiler](https://onecompiler.com/nodejs/44bfy7u3r)_
+
 ## Result Normalization
 
 Because different comparison functions may return different result formats, all results are first normalized into a common internal structure.
