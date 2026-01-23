@@ -1,10 +1,11 @@
-This page addresses common questions and issues when using the **CmpStr** npm package. If your question is not answered here, please refer to the [API Reference](./API-Reference), [Extending CmpStr](./Extending-CmpStr), or open an [issue on GitHub](https://github.com/komed3/cmpstr/issues).
+This page answers common questions and recurring issues when using the **CmpStr** npm package. If your question is not covered here, consult the [API Reference](./API-Reference), [Extending CmpStr](./Extending-CmpStr), or open an [issue on GitHub](https://github.com/komed3/cmpstr/issues).
 
 ## Frequently Asked Questions
 
 ### How do I install CmpStr?
 
-See the [Installation & Setup](./Installation-&-Setup) page for details. In short:
+See the [Installation & Setup](./Installation-&-Setup) page for details.  
+In short:
 
 ```bash
 npm install cmpstr
@@ -21,43 +22,43 @@ const cmp = CmpStr.create( { metric: 'levenshtein' } );
 const result = cmp.test( 'kitten', 'sitting' );
 ```
 
-See [Quick Start](./Quick-Start) and [API Reference](./API-Reference) for more.
+For a step-by-step introduction, see [Quick Start](./Quick-Start) and the [API Reference](./API-Reference).
 
 ### How do I use a different metric or phonetic algorithm?
 
-Set the `metric` or `processors.phonetic` option when creating or configuring your **CmpStr** instance.
+Specify the `metric` or `processors.phonetic` option when creating or configuring a **CmpStr** instance.
 
-See [Similarity Metrics](./Similarity-Metrics) and [Phonetic Algorithms](./Phonetic-Algorithms) for available features.
+Available options are documented under [Similarity Metrics](./Similarity-Metrics) and [Phonetic Algorithms](./Phonetic-Algorithms).
 
 ### How do I normalize or filter input data?
 
-Set the flags option for normalization, or use the filter system for custom preprocessing.
+Use normalization flags (`flags`) for standard preprocessing, or the filter system for custom logic.
 
-See [Normalization & Filtering](./Normalization-&-Filtering).
+See [Normalization & Filtering](./Normalization-&-Filtering) for details and examples.
 
 ### How do I extend **CmpStr** with my own metric or phonetic algorithm?
 
-Use the extension API via `cmpstr/root`.
+Use the extension API exposed via `cmpstr/root`.
 
-See [Extending CmpStr](./Extending-CmpStr) for a step-by-step guide.
+A complete guide is available on the [Extending CmpStr](./Extending-CmpStr) page.
 
 ### Can I use CmpStr asynchronously?
 
-Yes, use the `CmpStrAsync` class for Promise-based, non-blocking operations.
+Yes. Use the `CmpStrAsync` class for fully Promise-based, non-blocking operations.
 
-See [Asynchronous API](./Asynchronous-API).
+See the [Asynchronous API](./Asynchronous-API) page.
 
 ### How do I contribute or request a feature?
 
-Open an [issue](https://github.com/komed3/cmpstr/issues) or fork the code from GitHub.
+Open an [issue](https://github.com/komed3/cmpstr/issues) to discuss bugs or feature ideas.
 
-Pull requests are welcome for bugfixes and relevant new features.
+Pull requests are welcome for bug fixes and well-scoped improvements.
 
 ## Troubleshooting
 
 ### I get an error: “No mapping specified for phonetic algorithm”
 
-Make sure you specify a valid `map` option for your phonetic algorithm, or use the default mapping provided.
+Ensure a valid `map` option is provided for the selected phonetic algorithm, or rely on its default mapping if available.
 
 Example:
 
@@ -67,15 +68,18 @@ cmp.setProcessors( { phonetic: { algo: 'soundex', opt: { map: 'en' } } } );
 
 ### I get an error: “Cannot set property … of …” when using options
 
-This may be due to incorrect option merging or a bug in your code.
+This typically indicates invalid option merging in user code.
 
-Ensure you are not passing primitives or frozen objects as options.
+Make sure you are not:
 
-If you encounter this with the package itself, please [report an issue](https://github.com/komed3/cmpstr/issues).
+- Passing primitive values instead of objects
+- Passing frozen or immutable objects
+
+If the issue appears to originate from CmpStr itself, please [report it](https://github.com/komed3/cmpstr/issues) on GitHub.
 
 ### Why do I get an error when passing empty arrays or strings?
 
-By default, **CmpStr** throws an error if you pass empty input arrays or strings, as no comparison can be performed.
+By default, CmpStr throws an error when given empty inputs, as no comparison can be performed.
 
 You can enable a “safe” mode by setting the `safeEmpty` option to return an empty array instead of throwing:`
 
@@ -86,23 +90,26 @@ cmp.batchTest( [], [ 'foo' ] ); // returns []
 
 ### Why is my custom metric/phonetic algorithm not recognized?
 
-Make sure you register your extension at runtime using the appropriate registry (`MetricRegistry`, `PhoneticRegistry`).
+Make sure your implementation is registered at runtime using the appropriate registry:
+
+- `MetricRegistry`
+- `PhoneticRegistry`
 
 Do not modify files inside `node_modules/cmpstr`.
 
-See [Extending CmpStr](./Extending-CmpStr) for details.
+See [Extending CmpStr](./Extending-CmpStr) for correct usage.
 
 ### How do I debug normalization or filtering issues?
 
-Use the `Normalizer` and `Filter` classes directly to test your pipeline.
+Use the `Normalizer` and `Filter` classes directly to test individual steps of your preprocessing pipeline.
 
-Check the [Normalization & Filtering](./Normalization-&-Filtering) page for examples and troubleshooting tips.
+Check the [Normalization & Filtering](./Normalization-&-Filtering) page for examples and tips.
 
 ### How do I get help or report a bug?
 
 First, check the [API Reference](./API-Reference) and relevant documentation pages.
 
-If the issue persists, open an [issue on GitHub](https://github.com/komed3/cmpstr/issues) with a minimal reproducible example.
+If the problem persists, open an [issue on GitHub](https://github.com/komed3/cmpstr/issues) and include a minimal reproducible example.
 
 ### Where can I find the changelog and license?
 
