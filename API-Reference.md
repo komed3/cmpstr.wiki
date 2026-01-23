@@ -131,7 +131,7 @@ Each comparison method accepts the following parameters:
 
 These methods are used to compare two individual strings:
 
-- `test ( a: string, b: string, opt? ) : CmpStrResult | MetricResultSingle`  
+- `test ( a: string, b: string, opt? ) : ResultLike`  
   Compares two strings and returns a structured result containing the source, target, and similarity score. When `raw` mode is enabled, additional metric-specific data is included.
 
 - `compare ( a: string, b: string, opt? ) : number`  
@@ -141,22 +141,22 @@ These methods are used to compare two individual strings:
 
 These methods allow multiple comparisons at once, either across all combinations or pairwise:
 
-- `batchTest ( a: MetricInput, b: MetricInput, opt? ) : CmpStrResult[] | MetricResultBatch`  
+- `batchTest ( a: MetricInput, b: MetricInput, opt? ) : BatchResultLike`  
   Performs a full cross-comparison between every element in `a` and every element in `b`. Returns an array of result objects, one for each combination.
 
-- `batchSorted ( a: MetricInput, b: MetricInput, dir = 'desc', opt? ) : CmpStrResult[] | MetricResultBatch`  
+- `batchSorted ( a: MetricInput, b: MetricInput, dir = 'desc', opt? ) : BatchResultLike`  
   Like `batchTest`, but the results are sorted by similarity score in descending or ascending order (`dir` can be `desc` or `asc`).
 
-- `pairs ( a: MetricInput, b: MetricInput, opt? ) : CmpStrResult[] | MetricResultBatch`  
+- `pairs ( a: MetricInput, b: MetricInput, opt? ) : BatchResultLike`  
   Compares elements at matching indices in both input arrays. Both inputs must be arrays of equal length.
 
-- `match ( a: MetricInput, b: MetricInput, threshold: number, opt? ) : CmpStrResult[] | MetricResultBatch`  
+- `match ( a: MetricInput, b: MetricInput, threshold: number, opt? ) : BatchResultLike`  
   Returns only results with a similarity score greater than or equal to `threshold`. Results are returned in descending order.
 
-- `closest ( a: MetricInput, b: MetricInput, n = 1, opt? ) : CmpStrResult[] | MetricResultBatch`  
+- `closest ( a: MetricInput, b: MetricInput, n = 1, opt? ) : BatchResultLike`  
   Returns the `n` most similar pairs.
 
-- `furthest ( a: MetricInput, b: MetricInput, n = 1, opt? ) : CmpStrResult[] | MetricResultBatch`  
+- `furthest ( a: MetricInput, b: MetricInput, n = 1, opt? ) : BatchResultLike`  
   Returns the `n` least similar pairs.
 
 ### Matrix
@@ -166,32 +166,51 @@ These methods allow multiple comparisons at once, either across all combinations
 
 ## Phonetic and Text Utilities
 
-In addition to its comparison capabilities, the CmpStr library provides specialized text utilities that support phonetic analysis and normalized string searches. These methods are helpful when building preprocessing pipelines, search features, or custom match logic beyond similarity scoring.
+In addition to its comparison capabilities, the CmpStr library provides specialized text utilities that support phonetic analysis and normalized string searches:
 
 - `phoneticIndex ( input: string, algo?: string, opt?: PhoneticOptions ) : string`  
-  Computes the [phonetic representation](./Phonetic-Algorithms) (or “index”) of the given input string using either a specified algorithm (such as Soundex, Metaphone, Cologne, etc.) or the default algorithm configured on the instance. Optional parameters allow further customization. This function is useful for grouping phonetically similar terms across languages or spelling variations.
+  Computes the [phonetic representation](./Phonetic-Algorithms) (or “index”) of the given input string using either a specified algorithm (such as Soundex, Metaphone, Cologne, etc.) or the default algorithm configured on the instance. Instead of a single phonetic index, an array covering all tokens is returned. Optional parameters allow further customization.
 
 - `search ( needle: string, haystack: string[], flags?: NormalizeFlags, processors?: CmpStrProcessors ) : string[]`  
   Performs a filtered and normalized substring search across the `haystack` array. Each entry is processed and normalized using the provided flags and processors. Returns all elements that match the normalized `needle`. This method is lightweight and does not compute similarity scores — ideal for fast, rule-based searches.
 
+## Structured Data
+
+Introduced in version 3.1, the CmpStr API includes several methods for processing [structured data](./Structured-Data), i.e., they handle input with arrays of objects that are to be compared using a specific key. These methods include:
+
+- `structuredLookup ( query: string, data: T[], key: keyof T, opt?: StructuredDataOptions ) : StructuredResultLike`  
+  Performs a batch comparison against structured data by extracting a specific property and returning results with original objects attached.
+
+- `structuredMatch ( query: string, data: T[], key: keyof T, threshold: number, opt?: StructuredDataOptions ) : StructuredResultLike`  
+  Performs a batch comparison and returns only results above the threshold for structured data.
+
+- `structuredClosest ( query: string, data: T[], key: keyof T, n: number = 1, opt?: StructuredDataOptions ) : StructuredResultLike`  
+  Returns the `n` closest matches from a batch comparison of structured data.
+
+- `structuredFurthest ( query: string, data: T[], key: keyof T, n: number = 1, opt?: StructuredDataOptions ) : StructuredResultLike`  
+  Returns the `n` furthest matches from a batch comparison of structured data.
+
+- `structuredPairs ( data: T[], key: keyof T, other: O[], otherKey: keyof O, opt?: StructuredDataOptions ) : StructuredResultLike`  
+  Performs a pairwise comparison between two (different) arrays of structured objects by extracting specific properties and returning results with original objects attached.
+
 ## Static Utilities
 
-The CmpStr class also exposes a set of static utilities that provide advanced functionality, including [text inspection and diffing](./Diff-&-Text-Analysis), registry access, and cache management. These tools are decoupled from instance-level configuration and can be used independently across various parts of an application.
+The CmpStr class also exposes a set of static utilities that provide advanced functionality, including [text inspection and diffing](./Diff-&-Text-Analysis), registry access, and cache management. These tools are decoupled from instance-level configuration.
 
 - `CmpStr.analyze ( input: string ) : TextAnalyzer`  
-  Returns a `TextAnalyzer` instance that can provide structural information about the input string — such as token counts, character groups, numeric patterns, or potential normalization suggestions. Useful for diagnostics, reporting, or adaptive preprocessing.
+  Returns a `TextAnalyzer` instance that can provide structural information about the input string — such as token counts, character groups, numeric patterns, or potential normalization suggestions.
 
 - `CmpStr.diff ( a: string, b: string, opt?: DiffOptions ) : DiffChecker`  
   Returns a `DiffChecker` instance for creating unified text diffs between two strings. This tool allows for visual or programmatic inspection of changes, similarities, or transformation paths, and supports custom diff algorithms through options.
 
 - `CmpStr.filter`  
-  Static interface for global normalization [filter management](./Normalization-&-Filtering) (`add`, `remove`, `pause`, `resume`, `list`, `clear`). Filters can be used to dynamically extend or modify the normalization pipeline.
+  Static interface for global normalization [filter management](./Normalization-&-Filtering) (`has`, `add`, `remove`, `pause`, `resume`, `list`, `clear`). Filters can be used to dynamically extend or modify the normalization pipeline.
 
 - `CmpStr.metric`  
   Static interface to the global [metric registry](./Similarity-Metrics). Provides the ability to register new metrics (`add`), remove existing ones (`remove`), check if a metric exists (`has`) and list all registered metric identifiers (`list`). This mechanism makes the system [extensible](./Extending-CmpStr) with custom similarity scoring algorithms.
 
 - `CmpStr.phonetic`  
-  Static access to [phonetic registry and mapping management](./Phonetic-Algorithms). You can register new phonetic algorithms, retrieve available options, or modify algorithm behavior globally.
+  Static access to [phonetic registry and mapping management](./Phonetic-Algorithms). Access to register new phonetic algorithms, retrieve available options, and modify algorithm behavior globally.
 
 - `CmpStr.profiler`  
   Provides static access to global profiling and benchmarking services. Useful for analyzing the performance of normalization, comparison, or processing steps across large datasets.
@@ -210,9 +229,16 @@ The CmpStr API is designed with flexibility in mind, offering consistent and pre
 
 ### Return Types
 
+- `ResultLike` represents the possible return types for comparison functions. It's a union of `CmpStrResult` and `MetricResultSingle`.
+- `BatchResultLike` represents the possible return types for batch comparison functions. Union type of `CmpStrResult[]` and `MetricResultBatch`.
+- `StructuredResultLike` represents the possible return types for structured data lookups.
+
+----
+
 - `CmpStrResult` This is the default structured result returned by most comparison methods. It includes: `{ source: string; target: string; match: number; }`. It is ideal for practical matching and user-facing feedback, balancing clarity with performance.
-- `MetricResultSingle` Returned when `raw` mode is enabled or when using metric methods directly. This represents the internal result object returned by the underlying metric implementation and may include additional metadata, distance scores, or alignment information depending on the metric.
-- `MetricResultBatch` A batch-level result, consisting of an array of `MetricResultSingle` objects. Used when working with `raw` metric output in multi-string comparisons. This format is well-suited for diagnostics, performance profiling, or advanced filtering scenarios.
+- `MetricResultSingle` Returned when `raw` mode is enabled. This represents the internal result object returned by the underlying metric implementation and may include additional metadata, distance scores, or alignment information depending on the metric.
+- `MetricResultBatch` A batch-level result, consisting of an array of `MetricResultSingle` objects. Used when working with `raw` metric output in multi-string comparisons.
+- `StructuredDataBatchResult` This type describes an array of lookup results, combining a `CmpStrResult` object with the original object attached.
 
 ## Example Usage
 
@@ -243,4 +269,4 @@ const matrix = cmp.matrix( [ 'foo', 'bar', 'baz' ] );
 - By default, all results are formatted as `{ source, target, match }`. Set `raw: true` in options to receive raw metric results.
 - For [asynchronous processing](./Asynchronous-API), use `CmpStrAsync`.
 
-Refer to the other Wiki pages for details on [metrics](./Similarity-Metrics), [phonetic algorithms](./Phonetic-Algorithms), [normalization](./Normalization-&-Filtering), and [advanced usage](./Extending-CmpStr).
+Refer to the remaining Wiki sections for details on [metrics](./Similarity-Metrics), [phonetic algorithms](./Phonetic-Algorithms), [normalization](./Normalization-&-Filtering), and [advanced extension points](./Extending-CmpStr).
