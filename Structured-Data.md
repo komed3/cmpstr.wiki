@@ -1,15 +1,15 @@
 Introduced in version 3.1, **CmpStr** provides built-in support for **structured data comparisons**. This allows arrays of arbitrary objects to be compared using one of their properties, while preserving full access to the original objects in the result set.
 
-Structured data processing is implemented internally by the `StructuredData` utility class, exported by `cmpstr/root`. It acts as a thin orchestration layer between object extraction, string comparison, and result reconstruction.
+Structured data processing is implemented internally by the `StructuredData` utility class, exported by `cmpstr/root`. It acts as a thin orchestration layer between object extraction, [string comparison](./Similarity-Metrics), and result reconstruction.
 
-This page explains how structured data comparisons are implemented internally, how results are normalized and rebuilt, and how this integrates with CmpStr’s comparison modes.
+This page explains how structured data comparisons are implemented internally, how results are normalized and rebuilt, and how this integrates with CmpStr’s [comparison modes](./Comparison-Modes).
 
 ## Core Concept
 
 Structured data processing in CmpStr follows a three-step pipeline:
 
 1. **Extraction** – Convert object properties into plain string arrays
-2. **Comparison** – Delegate string comparison to existing CmpStr batch or pairwise functions
+2. **Comparison** – Delegate string comparison to existing CmpStr [batch or pairwise](./Comparison-Modes) functions
 3. **Reconstruction** – Reattach original objects and metadata to results
 
 At no point are comparison algorithms duplicated or modified.  
@@ -20,7 +20,7 @@ Structured data support is strictly an adapter layer on top of the existing comp
 Internally, structured processing is handled by the generic class:
 
 ```ts
-StructuredData<T, R>
+StructuredData< T = any, R = MetricRaw >
 ```
 
 Instances are created via the factory method:
@@ -59,7 +59,7 @@ To reduce allocation overhead, extracted arrays are obtained from a shared array
 
 ## Delegation to Comparison Functions
 
-Once extracted, comparisons are performed by calling existing CmpStr functions supplied by the public API layer.
+Once extracted, comparisons are performed by calling existing CmpStr functions supplied by the [public API](./API-Reference) layer.
 
 Structured data processing itself does not:
 
@@ -82,7 +82,7 @@ Used by:
 - `structuredClosest()`
 - `structuredFurthest()`
 
-This corresponds to **batch comparison mode**.
+This corresponds to **[batch comparison mode](./Comparison-Modes#batch-mode)**.
 
 ### Pairwise Lookups
 
@@ -94,7 +94,7 @@ Used by:
 
 - `structuredPairs()`
 
-This corresponds to **pairwise comparison mode** and requires both arrays to be of equal length.
+This corresponds to **[pairwise comparison mode](./Comparison-Modes#pairwise-mode)** and requires both arrays to be of equal length.
 
 ## Result Normalization
 
@@ -164,7 +164,7 @@ If `objectsOnly` is enabled:
 
 This is useful for minimal lookup scenarios where only matching objects matter.
 
-## Design Notes
+## Notes
 
 - Structured data support is fully generic and type-safe
 - No assumptions are made about object shape or semantics
