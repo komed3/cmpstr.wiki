@@ -76,7 +76,7 @@ class MyMetric extends Metric {
     a: string, b: string,
     m: number, n: number,
     maxLen: number
-  ) : MetricCompute<R> {
+  ) : MetricCompute< R > {
 
     // Example implementation
     return { res: a === b ? 1 : 0 };
