@@ -1,34 +1,34 @@
-This page explains the different **comparison modes** used internally by CmpStr for string [similarity calculations](./Similarity-Metrics). Understanding these modes helps clarify how the [API](./API-Reference) processes input data and produces results, especially when working with arrays or batch operations.
+This page explains the different **comparison modes** used internally by **CmpStr** for string [similarity calculations](./Similarity-Metrics). Understanding these modes helps clarify how the [API](./API-Reference) processes input data and produces results, especially when working with arrays, batch operations, or asynchronous workflows.
 
 ## Overview
 
-CmpStr supports three main comparison modes:
+CmpStr supports three distinct comparison modes, which define how input data is combined and evaluated:
 
-- `single` Compares one source string with one target string.
-- `batch` Compares all combinations of source and target strings (cross product).
-- `pairwise` Compares each source string with the target string at the same index (element-wise).
+- `single` – Compares one source string with one target string.
+- `batch` – Compares all combinations of source and target strings (cross product).
+- `pairwise` – Compares source and target strings element-wise by index.
 
-The mode is determined automatically based on the API function called and the types of input provided. Users do not set the mode directly; instead, it is inferred from the context and function signature.
+The comparison mode is **not configured explicitly**. Instead, it is inferred automatically from the API method being called and the structure of the provided input data.
 
 ## Single Mode
 
-Single mode is used when both the source and target are single strings. The result is a single similarity score or result object.
+Single mode is used when **both the source and the target are individual strings**. Exactly one comparison is performed and a single result is returned.
 
 **Triggered by:**
 
 - `test( a: string, b: string, opt? )`
 - `compare( a: string, b: string, opt? )`
-- `testAsync( a: string, b: string, opt? )`
-- `compareAsync( a: string, b: string, opt? )`
+- (all corresponding `async` methods)
 
 **Behavior:**
 
-- Only one comparison is performed.
-- The result is a single object or value.
+- One comparison only.
+- Returns a single similarity value or result object.
+- Ideal for direct, one-to-one string comparisons.
 
 ## Batch Mode
 
-Batch mode is used when at least one of the inputs is an array. All possible combinations of source and target strings are compared (cross product).
+Batch mode is used when **at least one input is an array**. In this mode, CmpStr computes the cross product of all source and target values.
 
 **Triggered by:**
 
@@ -38,16 +38,18 @@ Batch mode is used when at least one of the inputs is an array. All possible com
 - `closest( a: MetricInput, b: MetricInput, n, opt? )`
 - `furthest( a: MetricInput, b: MetricInput, n, opt? )`
 - `matrix( input: string[], opt? )`
-- all corresponding `async` methods
+- (all corresponding `async` methods)
 
 **Behavior:**
 
-- For each element in the source array, every element in the target array is compared.
-- The result is an array of result objects, one for each combination.
+- Every source string is compared with every target string.
+- The number of comparisons equals `source.length × target.length`.
+- Results are returned as an array of result objects.
+- Suitable for search, ranking, clustering, and similarity matrices.
 
 ## Pairwise Mode
 
-Pairwise mode is used when both the source and target are arrays of equal length. Each source string is compared only with the target string at the same index.
+Pairwise mode can be used when **both inputs are arrays of equal length**. Each source string will be compared only with the target string at the same index.
 
 **Triggered by:**
 
@@ -56,12 +58,17 @@ Pairwise mode is used when both the source and target are arrays of equal length
 
 **Behavior:**
 
-- The number of comparisons equals the length of the arrays.
-- Each result corresponds to a pair at the same index in the source and target arrays.
-- If the arrays are not of equal length, an error is thrown.
+- One comparison per index.
+- The number of comparisons equals the array length.
+- Each result corresponds to `(a[i], b[i])`.
+- If the input arrays differ in length, an error is thrown.
 
 ## Notes
 
-- All modes are available in both synchronous and asynchronous APIs.
-- The result format is consistent across modes, with arrays returned for batch and pairwise operations.
-- For more details on each function, refer to the [API reference](./API-Reference) page.
+- All comparison modes are available in both synchronous and asynchronous APIs.
+- Result formats are consistent across modes:
+  - Single mode returns a single result.
+  - Batch and pairwise modes return arrays of results.
+- Mode selection is entirely automatic and based on method signature and input types.
+
+For detailed information on individual functions and return structures, refer to the [API Reference](./API-Reference).
