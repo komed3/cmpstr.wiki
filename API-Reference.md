@@ -224,21 +224,36 @@ The CmpStr API is designed with flexibility in mind, offering consistent and pre
 
 ### Input Types
 
-- `MetricInput` Mostly all comparison methods accept either a single string or an array of strings (`string[]`) as input. This applies to both the `a` and `b` parameters. Internally, these are normalized to consistent array formats, allowing batch comparisons, one-to-many checks, or full matrix evaluations.
-- `CmpStrOptions` Many methods optionally accept a configuration object that overrides instance-level settings for a specific call. This object can include a custom metric, normalization flags, processor settings, phonetic parameters, and more. It provides fine-grained control over each operation without affecting the global configuration.
+- `MetricInput`  
+  Mostly all comparison methods accept either a single string or an array of strings (`string[]`) as input. This applies to both the `a` and `b` parameters. Internally, these are normalized to consistent array formats, allowing batch comparisons, one-to-many checks, or full matrix evaluations.
+
+- `CmpStrOptions`  
+  Many methods optionally accept a configuration object that overrides instance-level settings for a specific call. This object can include a custom metric, normalization flags, processor settings, phonetic parameters, and more. It provides fine-grained control over each operation without affecting the global configuration.
 
 ### Return Types
 
-- `ResultLike` represents the possible return types for comparison functions. It's a union of `CmpStrResult` and `MetricResultSingle`.
-- `BatchResultLike` represents the possible return types for batch comparison functions. Union type of `CmpStrResult[]` and `MetricResultBatch`.
-- `StructuredResultLike` represents the possible return types for structured data lookups.
+- `ResultLike`  
+  Type represents the possible return types for comparison functions. It's a union of `CmpStrResult` and `MetricResultSingle`.
+
+- `BatchResultLike`  
+  Type represents the possible return types for batch comparison functions. Union type of `CmpStrResult[]` and `MetricResultBatch`.
+
+- `StructuredResultLike`  
+  Type represents the possible return types for structured data lookups.
 
 ----
 
-- `CmpStrResult` This is the default structured result returned by most comparison methods. It includes: `{ source: string; target: string; match: number; }`. It is ideal for practical matching and user-facing feedback, balancing clarity with performance.
-- `MetricResultSingle` Returned when `raw` mode is enabled. This represents the internal result object returned by the underlying metric implementation and may include additional metadata, distance scores, or alignment information depending on the metric.
-- `MetricResultBatch` A batch-level result, consisting of an array of `MetricResultSingle` objects. Used when working with `raw` metric output in multi-string comparisons.
-- `StructuredDataBatchResult` This type describes an array of lookup results, combining a `CmpStrResult` object with the original object attached.
+- `CmpStrResult`  
+  This is the default structured result returned by most comparison methods. It includes: `{ source: string; target: string; match: number; }`. It is ideal for practical matching and user-facing feedback, balancing clarity with performance.
+
+- `MetricResultSingle`  
+  Returned when `raw` mode is enabled. This represents the internal result object returned by the underlying metric implementation and may include additional metadata, distance scores, or alignment information depending on the metric.
+
+- `MetricResultBatch`  
+  A batch-level result, consisting of an array of `MetricResultSingle` objects. Used when working with `raw` metric output in multi-string comparisons.
+
+- `StructuredDataBatchResult`  
+  This type describes an array of lookup results, combining a `CmpStrResult` object with the original object attached.
 
 ## Example Usage
 
