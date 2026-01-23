@@ -1,10 +1,10 @@
-This page documents the auxiliary features of CmpStr for **text analysis and diffing**. While not essential for the core [string comparison](./Similarity-Metrics) functionality, these utilities provide convenient, built-in solutions for common text processing tasks. Both tools are available without requiring additional dependencies.
+This page documents the auxiliary features of **CmpStr** for **text analysis and diffing**. While not part of the core [string similarity](./Similarity-Metrics) pipeline, these utilities provide convenient, dependency-free solutions for common text processing and inspection tasks.
 
-Both `TextAnalyzer` and `DiffChecker` are available as part of the CmpStr package and can be used independently of the main string comparison API. However, both utilities can also be instantiated via `CmpStr.analyze()` and `CmpStr.diff()`.
+Both tools — `TextAnalyzer` and `DiffChecker` — are included in the CmpStr package, exported separately and can be used independently of the main comparison API. For convenience, they can also be instantiated via `CmpStr.analyze()` and `CmpStr.diff()`.
 
 ## Text Analysis
 
-The `TextAnalyzer` class provides a set of methods for extracting statistics and readability metrics from a given text. It is suitable for quick linguistic analysis, readability estimation, and text preprocessing.
+The `TextAnalyzer` class provides a comprehensive set of methods for extracting statistical, structural, and readability-related information from a text. It is intended for lightweight linguistic analysis, readability estimation, and preprocessing support.
 
 ### Instantiation
 
@@ -17,13 +17,13 @@ const analyzer = new TextAnalyzer(`'This is a sample text. It contains several s
 ### Basic Statistics
 
 - `getLength()`  
-  Returns the total number of characters in the text.
+  Returns the total number of characters.
 
 - `getWordCount()`  
-  Returns the number of words.
+  Returns the total number of words.
 
 - `getSentenceCount()`  
-  Returns the number of sentences.
+  Returns the number of detected sentences.
 
 - `getAvgWordLength()`  
   Returns the average word length.
@@ -34,24 +34,24 @@ const analyzer = new TextAnalyzer(`'This is a sample text. It contains several s
 ### Frequency Analysis
 
 - `getWordHistogram()`  
-  Returns a histogram (object) of word frequencies.
+  Returns a word frequency histogram.
 
 - `getMostCommonWords( limit = 5 )`  
-  Returns the most common words, up to the specified limit.
+  Returns the most frequent words up to the given limit.
 
 - `getHapaxLegomena()`  
-  Returns words that occur only once (hapax legomena).
+  Returns all words that occur exactly once.
 
 - `getCharFrequency()`  
-  Returns a histogram of character frequencies.
+  Returns a character frequency histogram.
 
-- `getUnicodeStats()`  
-  Returns a histogram of Unicode blocks in the text.
+- `getUnicodeCodepoints()`  
+  Returns the frequency of Unicode codepoints in the text.
 
 ### Word and Syllable Analysis
 
 - `getLongWordRatio( len = 7 )`  
-  Ratio of words with `length ≥ len`.
+  Ratio of words with a `length ≥ len`.
 
 - `getShortWordRatio( len = 3 )`  
   Ratio of words with `length ≤ len`.
@@ -68,13 +68,19 @@ const analyzer = new TextAnalyzer(`'This is a sample text. It contains several s
 - `getMaxSyllablesWordCount( max )`  
   Number of words with at most `max` syllables.
 
+- `getAvgSyllablesPerWord()`  
+  Average syllables per word in the text.
+
+- `getMedianSyllablesPerWord()`  
+  Median syllables per word in the text.
+
 ### Readability and Richness
 
 - `getHonoresR()`  
-  Calculates Honore's R statistic (lexical richness).
+  Calculates Honore’s R (lexical richness).
 
 - `getReadingTime( wpm = 200 )`  
-  Estimates reading time in minutes for the given words per minute.
+  Estimates reading time in minutes based on words per minute.
 
 - `getReadabilityScore( metric = 'flesch' )`  
   Calculates readability scores:
@@ -86,12 +92,12 @@ const analyzer = new TextAnalyzer(`'This is a sample text. It contains several s
   Calculates the LIX readability index.
 
 - `getWSTFScore()`  
-  Returns an array of four Wiener Sachtextformel (WSTF) readability scores.
+  Returns an array of four Wiener Sachtextformel (WSTF) scores.
 
 ### Other Utilities
 
 - `hasNumbers()`  
-  Returns `true` if the text contains any digits.
+  Returns `true` if the text contains digits.
 
 - `getUpperCaseRatio()`  
   Ratio of uppercase letters to total letters.
@@ -115,7 +121,7 @@ _Try yourself at [OneCompiler](https://onecompiler.com/nodejs/43mn2fhky)_
 
 ## Diff Tool
 
-The `DiffChecker` class provides a utility for comparing two texts and extracting their differences. It supports both line-based and word-based diffing, context lines, grouping of changes, and two output formats: ASCII and CLI-colored.
+The `DiffChecker` class provides functionality for comparing two texts and extracting their differences. It supports both line-based and word-based diffing, optional context lines, grouping of adjacent changes, and two output formats: plain ASCII and CLI-colored output.
 
 ### Instantiation
 
@@ -136,16 +142,16 @@ const diff = new DiffChecker( a, b, { mode: 'word', contextLines: 1 } );
 ### Output Methods
 
 - `getStructuredDiff()`  
-  Returns an array of line-level diff objects.
+  Returns an array of structured line-level diff objects.
 
 - `getGroupedDiff()`  
-  Returns an array of grouped diff objects (adjacent changes grouped together).
+  Returns grouped diff objects with adjacent changes merged.
 
 - `getASCIIDiff()`  
-  Returns a unified diff as a plain ASCII string, with changes marked by `-[deleted]` and `+[inserted]`.
+  Returns a unified diff as plain text using `-[deleted]` and `+[inserted]`.
 
 - `getCLIDiff()`  
-  Returns a unified diff as a string with ANSI color codes for use in CLI environments.
+  Returns the same unified diff enriched with ANSI color codes for terminal output.
 
 ### Example Output
 
@@ -168,4 +174,4 @@ Produce the following output:
 
 _Try yourself at [OneCompiler](https://onecompiler.com/nodejs/43mn2u7nk)_
 
-When calling `console.log( diff.getCLIDiff() )`, the same structure will be produced, but with colored highlights for insertions and deletions (visible in compatible terminals).
+Using `getCLIDiff()` yields the same structure, with colored highlights for insertions and deletions in compatible terminals.
