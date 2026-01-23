@@ -44,6 +44,7 @@ This entry point is intentionally separated from the public API to keep the defa
 - **HashTable**: Optimized hash table implementation
 - **Pool**: Object pooling for memory optimization
 - **Profiler**: Lightweight execution time profiler
+- **StructuredData**: Processing structured data (objects)
 
 ## Adding Custom Metrics
 
