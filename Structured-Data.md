@@ -9,7 +9,7 @@ This page explains how structured data comparisons are implemented internally, h
 Structured data processing in CmpStr follows a three-step pipeline:
 
 1. **Extraction** – Convert object properties into plain string arrays
-2. **Comparison** – Delegate string comparison to existing CmpStr batch functions
+2. **Comparison** – Delegate string comparison to existing CmpStr batch or pairwise functions
 3. **Reconstruction** – Reattach original objects and metadata to results
 
 At no point are comparison algorithms duplicated or modified.  
@@ -56,3 +56,42 @@ Extraction is implemented via:
 - `extractFrom()` for secondary or foreign datasets
 
 To reduce allocation overhead, extracted arrays are obtained from a shared array pool and released immediately after use.
+
+## Delegation to Comparison Functions
+
+Once extracted, comparisons are performed by calling existing CmpStr functions supplied by the public API layer.
+
+Structured data processing itself does not:
+
+- Select metrics
+- Control comparison modes
+- Modify similarity behavior
+
+Instead, it delegates fully to one of the following patterns:
+
+### Batch Lookups
+
+```ts
+fn ( query, extractedStrings, options )
+```
+
+Used by:
+
+- `structuredLookup()`
+- `structuredMatch()`
+- `structuredClosest()`
+- `structuredFurthest()`
+
+This corresponds to **batch comparison mode**.
+
+### Pairwise Lookups
+
+```ts
+fn ( aStrings, bStrings, options )
+```
+
+Used by:
+
+- `structuredPairs()`
+
+This corresponds to **pairwise comparison mode** and requires both arrays to be of equal length.
