@@ -43,7 +43,7 @@ No preprocessing or copying is performed at construction time.
 
 Before any comparison takes place, object properties are extracted into string arrays.
 
-**Extraction Rules:**
+Extraction Rules:
 
 - Values are read using the configured property key
 - Strings are passed through unchanged
@@ -95,3 +95,33 @@ Used by:
 - `structuredPairs()`
 
 This corresponds to **pairwise comparison mode** and requires both arrays to be of equal length.
+
+## Result Normalization
+
+Because different comparison functions may return different result formats, all results are first normalized into a common internal structure.
+
+Supported Input Formats:
+
+- `MetricResultSingle[]`
+- `CmpStrResult[]`
+
+During normalization:
+
+- Results are converted into a unified `{ a, b, res, raw }` shape
+- An internal index (`__idx`) is attached to preserve positional information
+- Unsupported result formats trigger a `TypeError`
+
+This step ensures consistent downstream processing regardless of the comparison function used.
+
+## Sorting and Filtering
+
+After normalization, results may be optionally:
+
+- **Sorted** by similarity score (`asc` or `desc`)
+- **Filtered** to remove zero-similarity matches
+
+Sorting behavior is controlled via `StructuredDataOptions.sort`.
+
+Filtering of zero-matches is controlled via `StructuredDataOptions.removeZero`.
+
+Both operations are applied **before** objects are reattached.
