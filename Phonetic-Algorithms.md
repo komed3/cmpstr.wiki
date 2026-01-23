@@ -1,30 +1,30 @@
-This page describes the built-in **phonetic algorithms** available in CmpStr, their role as preprocessors, and how they are integrated and used within the [API](./API-Reference). It also lists available mappings and explains the configuration options. For information on adding custom phonetic algorithms or mappings, see the [extending CmpStr](./Extending-CmpStr) page.
+This page provides an overview of the built-in phonetic algorithms available in **CmpStr**, their role as preprocessors, and how they are integrated into the [API](./API-Reference). It also documents available mappings and configuration options. For information on adding custom phonetic algorithms or mappings, see [Extending CmpStr](./Extending-CmpStr).
 
 ## Purpose and Integration of Phonetic Algorithms
 
-Phonetic algorithms in CmpStr serve as **preprocessors** that transform input strings into phonetic codes before similarity comparison. This enables matching of words that sound similar but may be spelled differently, which is especially useful for name matching, deduplication, and fuzzy search.
+Phonetic algorithms in CmpStr act as preprocessors that transform input strings into phonetic representations before similarity comparison. This enables reliable matching of terms that sound alike but differ in spelling, which is particularly useful for name matching, deduplication, and fuzzy search scenarios.
 
-Phonetic processing is fully integrated into the CmpStr pipeline. By specifying a phonetic algorithm in the options or via `setProcessors( { phonetic: … } )`, all core API functions (such as `test()`, `batchTest()`, `pairs()`, etc.) will automatically apply phonetic preprocessing to the input before running the [selected metric](./Similarity-Metrics). This design allows the same API to be used for both standard and phonetic-aware comparisons.
+Phonetic processing is fully integrated into the CmpStr pipeline. When a phonetic algorithm is configured via the options object or through `setProcessors( { phonetic: … } )`, all core comparison methods (such as `.test()`, `.batchTest()`, `.pairs()`, and related APIs) automatically apply phonetic preprocessing before invoking the [selected metric](./Similarity-Metrics). This design allows phonetic-aware and standard comparisons to share the same API surface.
 
 ## How Phonetic Algorithms Work in CmpStr
 
-Phonetic algorithms in CmpStr are implemented as subclasses of the abstract `Phonetic` class. Each algorithm uses a combination of:
+Phonetic algorithms in CmpStr are implemented as subclasses of the abstract `Phonetic` base class. Each implementation typically consists of:
 
-- **Character-to-code mappings:** Assigns a code (digit or letter) to each character.
-- **Rule sets:** Context-sensitive rules that modify or override the mapping based on character position, neighbors, or patterns.
-- **Index generation:** The algorithm processes each word, applies mappings and rules, and generates a phonetic code (the "index").
+- **Character-to-code mappings:** Rules that map characters to numeric or symbolic codes.
+- **Rule sets:** Context-sensitive transformations based on character position, surrounding characters, or language-specific patterns.
+- **Index generation:** A processing step that applies mappings and rules to generate a phonetic code (the “index”).
 
-Mappings and rules are language- and algorithm-specific. The phonetic index is typically a string (or array of strings) that represents the pronunciation of the input.
+Mappings and rule sets are both language- and algorithm-specific. The resulting phonetic index is usually a string, or an array of strings in the case of multi-word input.
 
 ## Configuration Options
 
-Phonetic algorithms accept the following options (see `PhoneticOptions`):
+All phonetic algorithms accept a shared set of configuration options (see `PhoneticOptions`):
 
-- `map` The mapping ID to use (see below).
-- `delimiter` Delimiter for splitting/joining words (default: `space`).
-- `length` Maximum length of the output code (`-1` for unlimited).
-- `pad` Padding character for output codes.
-- `dedupe` Whether to remove duplicate codes in the output.
+- `map` Mapping identifier to use (see mappings below)
+- `delimiter` Delimiter used to split and join words (default: `space`)
+- `length` Maximum length of the generated code (`-1` for unlimited)
+- `pad` Padding character for output codes
+- `dedupe` Whether to remove duplicate codes in multi-word output
 
 Example:
 
@@ -36,61 +36,62 @@ const cmp = CmpStr.create().setProcessors( {
 
 ## Built-in Phonetic Algorithms in CmpStr
 
-CmpStr provides several built-in phonetic algorithms as listed below.
+CmpStr ships with the following phonetic algorithms:
 
 ### Soundex (`soundex`)
 
-Soundex is one of the oldest phonetic algorithms, designed to encode English words based on how they sound rather than how they are written. It works by retaining the first letter of a word and mapping subsequent consonants to digits according to predefined rules, while vowels and some consonants are ignored. Soundex is particularly common in genealogical applications and name-matching systems.
+Soundex is one of the oldest phonetic algorithms and was originally designed for English. It encodes words based on pronunciation by retaining the first letter and mapping subsequent consonants to digits, while ignoring vowels and certain consonants.
 
-CmpStr supports both English and German variants of Soundex, selectable via the map option (`en` for English, `de` for German). You can also customize the length of the resulting code (default is `4`), define a padding character if necessary, and choose whether to remove duplicate codes across multiple words. The word delimiter (by default, a `space`) controls how multi-word strings are processed.
+CmpStr supports both English and German Soundex variants, selectable via the `map` option (`en` and `de`). The output length can be configured (default: `4`), a padding character may be specified, and duplicate codes across multi-word input can optionally be removed. The `delimiter` option controls how multi-word strings are split prior to processing.
 
 _Wikipedia: [Soundex](https://en.wikipedia.org/wiki/Soundex)_
 
 ### Cologne Phonetics (`cologne`)
 
-Also known as _Kölner Phonetik_, this algorithm is optimized specifically for the German language. Cologne phonetics assigns numeric values to individual letters based on pronunciation patterns common in German, making it ideal for comparing names, addresses, or terms in German-speaking contexts.
+Also known as _Kölner Phonetik_, this algorithm is specifically optimized for the German language. It assigns numeric values to characters based on German pronunciation rules, making it well suited for comparing names, addresses, and terms in German-language datasets.
 
-In CmpStr, this algorithm is available under the ID `cologne` with a single mapping (`default`). Like other phonetic modules, it allows you to define a word delimiter and choose whether to eliminate duplicate phonetic codes from multi-word input. The output length is unlimited by default but can be capped using the length option. This algorithm is recommended for all German-language projects requiring phonetic normalization.
+In CmpStr, Cologne phonetics is available under the ID `cologne` with a single default mapping. As with other phonetic algorithms, word splitting, deduplication, and output length can be configured. For German-language projects, this algorithm is generally the recommended default.
 
 _Wikipedia: [Cologne phonetics](https://en.wikipedia.org/wiki/Cologne_phonetics)_
 
 ### Metaphone (`metaphone`)
 
-Metaphone offers a more sophisticated alternative to Soundex, with rules that more accurately reflect English pronunciation. It handles consonant groups, silent letters, and vowel sounds with greater nuance, making it especially useful for search engines, spelling correction, and general-purpose English-language fuzzy matching.
+Metaphone is a more advanced phonetic algorithm than Soundex and provides a closer approximation of English pronunciation. It accounts for silent letters, consonant clusters, and phonetic context, making it suitable for search engines, spell checking, and general-purpose fuzzy matching.
 
-CmpStr includes the original BASIC-inspired `en90` mapping from its inventor Lawrence Philips. The default configuration produces unpadded codes of unlimited length without removing duplicates — useful for debugging or detailed linguistic analysis.
+CmpStr includes the original `en90` mapping described by Lawrence Philips. By default, codes are unpadded, unlimited in length, and duplicates are preserved, which can be useful for inspection and analysis.
 
-_Wikipedia: [Metaphone](https://en.wikipedia.org/wiki/Metaphone)_
+_Wikipedia: [Metaphone](https://en.wikipedia.org/wiki/Metaphone)_  
+_See: [BASIC implementation by Philips](https://gist.github.com/Rostepher/b688f709587ac145a0b3)_
 
 ### Caverphone (`caverphone`)
 
-The Caverphone, utilized in the fields of linguistics and computing, is a phonetic matching algorithm designed to match English names with their corresponding sounds. It was initially created to analyze a specialized dataset compiled between 1893 and 1938 in southern Dunedin, New Zealand. Originating from a concept akin to metaphone, it has since evolved to handle and process general English.
+Caverphone is a phonetic matching algorithm developed to match English names based on pronunciation. It originated from research on historical census data from southern Dunedin, New Zealand, and later evolved into a more general-purpose English phonetic algorithm.
 
-CmpStr implements both versions 1.0 (`en1`) and 2.0 (`en2`) of the Caverphone algorithm.
+CmpStr implements both Caverphone 1.0 (`en1`) and 2.0 (`en2`).
 
 _Wikipedia: [Caverphone](https://en.wikipedia.org/wiki/Caverphone)_
 
 ## Using Phonetic Algorithms in CmpStr
 
-To enable phonetic preprocessing, set the `phonetic` processor in the options:
+To enable phonetic preprocessing, configure the `phonetic` processor:
 
 ```ts
 cmp.setProcessors( { phonetic: { algo: 'metaphone' } } );
 ```
 
-All comparison methods (`test()`, `batchTest()`, `pairs()`, etc.) will then operate on the phonetic codes instead of the raw input. The original `input` is preserved in the result object for reference.
+Once enabled, all comparison methods (`.test()`, `.batchTest()`, `.pairs()`, etc.) operate on the phonetic representations instead of the raw input values. The original input strings are preserved in the result objects for traceability.
 
-You can also compute the phonetic index directly:
+CmpStr also generate phonetic codes directly without performing a comparison:
 
 ```ts
 const code = cmp.phoneticIndex( 'Schmidt', 'cologne' ); // e.g., "862"
 ```
 
-To list available phonetic algorithms and mappings:
+To inspect available algorithms and mappings:
 
 ```ts
 CmpStr.phonetic.list(); // [ 'soundex', 'cologne', 'metaphone', 'caverphone' ]
 CmpStr.phonetic.map.list( 'soundex' ); // [ 'en', 'de' ]
 ```
 
-To add or manage custom algorithms/mappings, see [Extending CmpStr](./Extending-CmpStr).
+For custom phonetic algorithms or mappings, refer to [Extending CmpStr](./Extending-CmpStr).
