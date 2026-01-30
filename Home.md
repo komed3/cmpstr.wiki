@@ -2,6 +2,8 @@ Welcome to the official documentation of **CmpStr** — a modern, modular, and f
 
 The library is designed for development and research environments and supports a wide range of comparison workflows, including [single, batch, and pairwise comparisons](./Comparison-Modes). CmpStr is lightweight, extensible, and available as both a [synchronous](./API-Reference) and an [asynchronous API](./Asynchronous-API).
 
+Check out the [technical documentation](https://komed3.github.io/cmpstr) created with TypeDoc, which exposes all classes, methods and types.
+
 ## Introduction
 
 CmpStr provides a [uniform interface](./API-Reference) for similarity calculations, distance measurements and comparison operations. Its [extensible metrics system](./Similarity-Metrics) includes well-known algorithms such as [Levenshtein](./Similarity-Metrics#levenshtein-distance), [Jaro-Winkler](./Similarity-Metrics#jaro-winkler-distance), [Cosine](./Similarity-Metrics#cosine-similarity), [Dice](./Similarity-Metrics#dice-sørensen-coefficient), [Hamming](./Similarity-Metrics#hamming-distance), and the [Longest Common Subsequence](./Similarity-Metrics#longest-common-subsequence-lcs) (LCS).
