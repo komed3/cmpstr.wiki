@@ -4,7 +4,46 @@ The change log serves as a historical reference, a guide for upgrades and helps 
 
 ## vers. 3.0
 
-### ✅ [`3.2.0`](https://github.com/komed3/cmpstr/releases/tag/v3.2.0) – Jan 22, 2026
+### ✅ [`3.2.2`](https://github.com/komed3/cmpstr/releases/tag/v3.2.2) – Mar 11, 2026
+
+New patch provides **revised error handling to consistently capture errors** across the project. Additional critical code locations have been wrapped for error logging. **Sourcemap files are no longer generated** to reduce build time and size. If you still require them, please [report here](https://github.com/komed3/cmpstr/issues).
+
+**What’s New**
+
+- New, consistent error handling using built-in utility ([#99](https://github.com/komed3/cmpstr/pull/99))
+- Error handling added to critical parts of the code
+
+**Changes & Fixes**
+
+- Build no longer provides source map files to reduce bundle size
+- Build times improved significantly
+- Upgraded dev dependencies to their latest versions
+
+**Known ToDo’s**
+
+- Supported input validation for CmpStr settings
+
+Full Changelog: [`v3.2.1...v3.2.2`](https://github.com/komed3/cmpstr/compare/v3.2.1...v3.2.2)
+
+### ⚠️ [`3.2.1`](https://github.com/komed3/cmpstr/releases/tag/v3.2.1) – Jan 30, 2026
+
+This small patch covers just a **few fixes** following the major v3.2 update. Notable change includes the **deployment of [technical documentation](https://komed3.github.io/cmpstr)** for all classes, methods, functions, and types, providing developers with deep insight into the architecture of CmpStr.
+
+**What’s New**
+- Technical documentation, generated via Typedoc, deployed on GitHub pages
+- New `FilterHook` type introduced as a literal union with autocompletion of internally defined hooks
+- New method `Filter.clearPipeline()` added
+
+**Changes & Fixes**
+- Type fix: `StructuredDataResult.key` corrected from `string | number | symbol` to `keyof T`
+- Dev dependencies updated to latest versions
+
+**Known ToDo’s**
+- Entirely revised error handling to provide more precise error messages
+
+Full Changelog: [`v3.2.0...v3.2.1`](https://github.com/komed3/cmpstr/compare/v3.2.0...v3.2.1)
+
+### ⚠️ [`3.2.0`](https://github.com/komed3/cmpstr/releases/tag/v3.2.0) – Jan 22, 2026
 
 This release focuses on a **comprehensive internal overhaul** with a **strong emphasis on performance, correctness, and long-term maintainability**. While the public API changes are deliberately minimal, large parts of the **internal architecture were refined**, resulting in **faster execution, improved caching behavior, better memory safety**, and more predictable results across synchronous and asynchronous workflows.
 
@@ -92,7 +131,7 @@ This release focuses on a **comprehensive internal overhaul** with a **strong em
 
 Full Changelog: [`v3.1.1...v3.2.0`](https://github.com/komed3/cmpstr/compare/v3.1.1...v3.2.0)
 
-### ⚠️ [`3.1.1`](https://github.com/komed3/cmpstr/releases/tag/v3.1.1) – Jan 19, 2026
+### ❌ [`3.1.1`](https://github.com/komed3/cmpstr/releases/tag/v3.1.1) – Jan 19, 2026
 
 This patch addresses handling of duplicate key values within structured data, e.g.:
 
@@ -134,7 +173,7 @@ The **API has been expanded** with corresponding methods, both synchronously and
 
 Full Changelog: [`v3.0.4...v3.1.0`](https://github.com/komed3/cmpstr/compare/v3.0.4...v3.1.0)
 
-### ⚠️ [`3.0.4`](https://github.com/komed3/cmpstr/releases/tag/v3.0.4) – Sep 15, 2025
+### ❌ [`3.0.4`](https://github.com/komed3/cmpstr/releases/tag/v3.0.4) – Sep 15, 2025
 
 The patch provides access to essential classes, methods, and utilities using the specific `cmpstr/root` entry point. This allows third-party developers to effortlessly enhance CmpStr with supplementary metrics and phonetics while ensuring type consistency. Additionally, the deprecated module resolution `node` has been updated to `node16`, exports and rollup definitions have been improved, and the package size has been considerably minimized through optimized and cleaned-up builds.
 
