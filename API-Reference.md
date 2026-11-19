@@ -74,12 +74,15 @@ Some of the most commonly used configuration keys include:
 - `metric` Specifies the [similarity algorithm](./Similarity-Metrics) to use (e.g., `levenshtein`, `jaroWinkler`, `dice`).
 - `flags` A string controlling [normalization behavior](./Normalization-&-Filtering) (e.g., `i` for case-insensitive, `d` to remove numbers).
 - `processors` Defines additional preprocessing steps, including [phonetic mappings](./Phonetic-Algorithms).
-- `raw` If enabled, methods return detailed result structures including raw metric data.
+- `raw` When enabled, comparison methods return detailed metric-specific results.
 - `removeZero` If enabled, batch operations filter out results with a similarity score of `0`.
 - `output` Controls whether result values reflect the original input (`orig`) or the normalized representation (`prep`).
 - `safeEmpty` If enabled, empty input values return empty results instead of throwing errors.
 
 By combining these options, CmpStr can be adapted to a wide range of matching and comparison scenarios with minimal configuration overhead.
+
+> [!NOTE]
+> The `raw` property is optional and may be omitted when a result is computed without executing the metric algorithm, for example when comparing identical strings or inputs shorter than two characters. These cases are handled by internal pre-computation and do not produce metric-specific raw data.
 
 ## Metric and Preprocessing Configuration
 
@@ -254,6 +257,9 @@ The CmpStr API is designed with flexibility in mind, offering consistent and pre
 
 - `StructuredDataBatchResult`  
   This type describes an array of lookup results, combining a `CmpStrResult` object with the original object attached.
+
+> [!NOTE]
+> The `raw` property contains metric-specific computation data when available. It may be omitted for results returned by internal pre-computation, such as identical strings or very short inputs.
 
 ## Example Usage
 
