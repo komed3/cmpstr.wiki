@@ -4,7 +4,21 @@ The change log serves as a historical reference, a guide for upgrades and helps 
 
 ## vers. 3.0
 
-### ✅ [`3.4.0`](https://github.com/komed3/cmpstr/releases/tag/v3.4.0) – Sep 15, 2026
+### ✅ [`3.4.1`](https://github.com/komed3/cmpstr/releases/tag/v3.4.1) – Nov 19, 2026
+
+This patch release focuses on fixing several issues in CmpStr's phonetic algorithms and options handling. It corrects Soundex behavior and prevents unintended mutations of both default and instance configuration when applying per-call options.
+
+**Changes & Fixes**
+
+- **Fix:** Corrected Soundex output length ([#187](https://github.com/komed3/cmpstr/pull/187))
+- **Fix:** Corrected Soundex handling of H and W ([#188](https://github.com/komed3/cmpstr/pull/188))
+- **Fix:** Prevented mutation of static default options ([#189](https://github.com/komed3/cmpstr/pull/189))
+- **Fix:** Prevented per-call options from mutating instance configuration ([#191](https://github.com/komed3/cmpstr/pull/191))
+- **Dependencies:** Updated development dependencies
+
+Full Changelog: [`v3.4.0...v3.4.1`](https://github.com/komed3/cmpstr/compare/v3.4.0...v3.4.1)
+
+### ⚠️ [`3.4.0`](https://github.com/komed3/cmpstr/releases/tag/v3.4.0) – Sep 15, 2026
 
 One of the **final major updates for CmpStr v3** addresses the RingPool fix discussed in [#152](https://github.com/komed3/cmpstr/issues/152) and [#153](https://github.com/komed3/cmpstr/pull/153), preventing incorrect reuse of pool buffers. In addition, a comprehensive code rework was carried out to modernize CmpStr, improve its internal structure, and resolve various minor issues.
 
@@ -24,7 +38,7 @@ Performance will remain a major focus, with further improvements to both executi
 
 Full Changelog: [`v3.3.0...v3.4.0`](https://github.com/komed3/cmpstr/compare/v3.3.0...v3.4.0)
 
-### ⚠️ [`3.3.0`](https://github.com/komed3/cmpstr/releases/tag/v3.3.0) – Mar 18, 2026
+### ❌ [`3.3.0`](https://github.com/komed3/cmpstr/releases/tag/v3.3.0) – Mar 18, 2026
 
 The CmpStr 3.3 quality update focuses on **performance improvements** and **internal refinements**. This includes new **bundle exports** and added **validation for options**. Internal stress tests show a **performance boost** of 10%+ thanks to improved filter and normalization pipelines, the redesigned hash table, and faster pooling.
 
