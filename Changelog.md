@@ -4,7 +4,27 @@ The change log serves as a historical reference, a guide for upgrades and helps 
 
 ## vers. 3.0
 
-### ✅ [`3.3.0`](https://github.com/komed3/cmpstr/releases/tag/v3.3.0) – Mar 18, 2026
+### ✅ [`3.4.0`](https://github.com/komed3/cmpstr/releases/tag/v3.4.0) – Sep 15, 2026
+
+One of the **final major updates for CmpStr v3** addresses the RingPool fix discussed in [#152](https://github.com/komed3/cmpstr/issues/152) and [#153](https://github.com/komed3/cmpstr/pull/153), preventing incorrect reuse of pool buffers. In addition, a comprehensive code rework was carried out to modernize CmpStr, improve its internal structure, and resolve various minor issues.
+
+**Changes & Fixes**
+
+- **Fix:** RingPool populating the pool with the same buffer by @nadalaba ([#153](https://github.com/komed3/cmpstr/pull/153))
+- **Code rework:** Modernized and cleaned up the codebase with various minor improvements and fixes by @komed3 ([#156](https://github.com/komed3/cmpstr/pull/156))
+- **Exports:** Built-in similarity metrics and phonetic algorithms are now available directly from the cmpstr root export
+- **Dependencies:** Updated development dependencies
+
+**Looking Ahead to CmpStr v4**
+
+The development of **CmpStr v4** is planned for late 2026 and 2027 and will bring a number of substantial changes to the library. `DiffChecker` and `TextAnalyzer` are planned to be removed from CmpStr to further sharpen its focus on string comparison and similarity. They may eventually continue as separate npm packages. The new major version will also introduce a more pipeline-oriented architecture, providing greater control and a more explicit flow of operations.
+
+Performance will remain a major focus, with further improvements to both execution time and memory usage. CmpStr v4 will also take the opportunity to provide stronger and more precise TypeScript types, alongside various architectural and API improvements. As a major version, CmpStr v4 will contain significant **breaking changes** and is intended as a cleaner, more focused and more modern foundation for the future development of the library.
+
+
+Full Changelog: [`v3.3.0...v3.4.0`](https://github.com/komed3/cmpstr/compare/v3.3.0...v3.4.0)
+
+### ⚠️ [`3.3.0`](https://github.com/komed3/cmpstr/releases/tag/v3.3.0) – Mar 18, 2026
 
 The CmpStr 3.3 quality update focuses on **performance improvements** and **internal refinements**. This includes new **bundle exports** and added **validation for options**. Internal stress tests show a **performance boost** of 10%+ thanks to improved filter and normalization pipelines, the redesigned hash table, and faster pooling.
 
@@ -35,7 +55,7 @@ The `TextAnalyzer` and `DiffChecker` utilities will be **moved to separate packa
 
 Full Changelog: [`v3.2.2...v3.3.0`](https://github.com/komed3/cmpstr/compare/v3.2.2...v3.3.0)
 
-### ⚠️ [`3.2.2`](https://github.com/komed3/cmpstr/releases/tag/v3.2.2) – Mar 11, 2026
+### ❌ [`3.2.2`](https://github.com/komed3/cmpstr/releases/tag/v3.2.2) – Mar 11, 2026
 
 New patch provides **revised error handling to consistently capture errors** across the project. Additional critical code locations have been wrapped for error logging. **Sourcemap files are no longer generated** to reduce build time and size. If you still require them, please [report here](https://github.com/komed3/cmpstr/issues).
 
@@ -56,7 +76,7 @@ New patch provides **revised error handling to consistently capture errors** acr
 
 Full Changelog: [`v3.2.1...v3.2.2`](https://github.com/komed3/cmpstr/compare/v3.2.1...v3.2.2)
 
-### ⚠️ [`3.2.1`](https://github.com/komed3/cmpstr/releases/tag/v3.2.1) – Jan 30, 2026
+### ❌ [`3.2.1`](https://github.com/komed3/cmpstr/releases/tag/v3.2.1) – Jan 30, 2026
 
 This small patch covers just a **few fixes** following the major v3.2 update. Notable change includes the **deployment of [technical documentation](https://komed3.github.io/cmpstr)** for all classes, methods, functions, and types, providing developers with deep insight into the architecture of CmpStr.
 
@@ -74,7 +94,7 @@ This small patch covers just a **few fixes** following the major v3.2 update. No
 
 Full Changelog: [`v3.2.0...v3.2.1`](https://github.com/komed3/cmpstr/compare/v3.2.0...v3.2.1)
 
-### ⚠️ [`3.2.0`](https://github.com/komed3/cmpstr/releases/tag/v3.2.0) – Jan 22, 2026
+### ❌ [`3.2.0`](https://github.com/komed3/cmpstr/releases/tag/v3.2.0) – Jan 22, 2026
 
 This release focuses on a **comprehensive internal overhaul** with a **strong emphasis on performance, correctness, and long-term maintainability**. While the public API changes are deliberately minimal, large parts of the **internal architecture were refined**, resulting in **faster execution, improved caching behavior, better memory safety**, and more predictable results across synchronous and asynchronous workflows.
 
