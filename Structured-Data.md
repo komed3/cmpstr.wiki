@@ -121,7 +121,7 @@ Supported Input Formats:
 
 During normalization:
 
-- Results are converted into a unified `{ a, b, res, raw }` shape
+- Results are converted into a unified `{ a, b, res, raw? }` shape
 - An internal index (`__idx`) is attached to preserve positional information
 - Unsupported result formats trigger a `TypeError`
 
